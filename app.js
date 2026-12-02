@@ -1,375 +1,505 @@
-const STORAGE_KEY = "rhs_transport_simulator_v04";
+/* =====================================================
+   RHS TRANSPORT SIMULATOR
+   v0.5
+   ===================================================== */
 
-const state =
-  JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
-    wallet: 0,
-    xp: 0,
-    reputation: 0,
-    missionsCompleted: 0,
-    level: 1
-  };
+const STORAGE_KEY = "rhs_transport_simulator_v05";
+
+const RHS_SHARE_PERCENT = 25;
+
+
+/* =====================================================
+   PLAYER STATE
+   ===================================================== */
+
+let state = JSON.parse(
+  localStorage.getItem(STORAGE_KEY)
+) || {
+
+  wallet: 0,
+
+  xp: 0,
+
+  reputation: 0,
+
+  missionsCompleted: 0,
+
+  level: 1,
+
+  bus: {
+
+    name: "RHS Starter Bus",
+
+    ownership: "RHS Travels",
+
+    status: "Borrowed",
+
+    condition: 100,
+
+    fuel: 100,
+
+    capacity: 40
+
+  }
+
+};
+
+
+/* =====================================================
+   MISSIONS
+   ===================================================== */
 
 const missions = [
+
   {
     id: 1,
+
     type: "LOCAL",
-    route: "Dhaka → Narsingdi",
-    description:
-      "Local passenger service with roadside and bus-stop pickups.",
+
+    from: "Dhaka",
+
+    to: "Narsingdi",
+
     distance: "Approx. 50 km",
+
     grossReward: 20000,
+
     fuel: 2500,
+
     toll: 500,
+
     repair: 1000,
+
     xp: 100,
+
     reputation: 5,
+
     requiredLevel: 1
   },
 
   {
     id: 2,
+
     type: "LOCAL",
-    route: "Narsingdi → Bhairab",
-    description:
-      "Local passenger service through towns and roadside stops.",
+
+    from: "Narsingdi",
+
+    to: "Bhairab",
+
     distance: "Approx. 45 km",
+
     grossReward: 22000,
+
     fuel: 2800,
+
     toll: 600,
+
     repair: 1000,
+
     xp: 120,
+
     reputation: 6,
+
     requiredLevel: 2
   },
 
   {
     id: 3,
+
     type: "DIRECT",
-    route: "Dhaka → Cumilla",
-    description:
-      "Direct terminal-to-terminal passenger service.",
+
+    from: "Dhaka",
+
+    to: "Cumilla",
+
     distance: "Approx. 100 km",
+
     grossReward: 35000,
+
     fuel: 5000,
+
     toll: 1000,
+
     repair: 1500,
+
     xp: 180,
+
     reputation: 10,
+
     requiredLevel: 2
   },
 
   {
     id: 4,
+
     type: "DIRECT",
-    route: "Dhaka → Chattogram",
-    description:
-      "Long-distance direct service between major terminals.",
+
+    from: "Dhaka",
+
+    to: "Chattogram",
+
     distance: "Approx. 240 km",
+
     grossReward: 60000,
+
     fuel: 11000,
+
     toll: 1800,
+
     repair: 2500,
+
     xp: 300,
+
     reputation: 15,
+
     requiredLevel: 3
   },
 
   {
     id: 5,
+
     type: "RESERVED",
-    route: "Dhaka → Sylhet Tour",
-    description:
-      "Reserved private tour service for a group of passengers.",
+
+    from: "Dhaka",
+
+    to: "Sylhet Tour",
+
     distance: "Approx. 240 km",
+
     grossReward: 75000,
+
     fuel: 12000,
+
     toll: 1500,
+
     repair: 3000,
+
     xp: 400,
+
     reputation: 20,
+
     requiredLevel: 4
   }
+
 ];
-
-const RHS_SHARE_PERCENT = 25;
-
-const screens =
-  document.querySelectorAll(".screen");
-
-const navigationButtons =
-  document.querySelectorAll("[data-screen]");
 
 
 /* =====================================================
-   SAVE
-===================================================== */
+   SAVE STATE
+   ===================================================== */
 
 function saveState() {
+
   localStorage.setItem(
     STORAGE_KEY,
     JSON.stringify(state)
   );
+
 }
 
 
 /* =====================================================
-   MONEY
-===================================================== */
+   MONEY FORMAT
+   ===================================================== */
 
 function money(value) {
-  return `৳${Number(value).toLocaleString("en-BD")}`;
+
+  return "৳" + value.toLocaleString("en-BD");
+
 }
 
 
 /* =====================================================
-   LEVEL
-===================================================== */
+   LEVEL SYSTEM
+   ===================================================== */
 
 function calculateLevel() {
 
   if (state.xp >= 1000) {
+
     return 5;
+
   }
 
   if (state.xp >= 600) {
+
     return 4;
+
   }
 
   if (state.xp >= 300) {
+
     return 3;
+
   }
 
   if (state.xp >= 100) {
+
     return 2;
+
   }
 
   return 1;
+
 }
 
 
 /* =====================================================
-   NAVIGATION
-===================================================== */
+   SCREEN SYSTEM
+   ===================================================== */
 
-function showScreen(id) {
+function showScreen(screenId) {
 
-  screens.forEach(screen => {
+  document
+    .querySelectorAll(".screen")
+    .forEach(screen => {
 
-    screen.classList.toggle(
-      "active",
-      screen.id === id
-    );
+      screen.classList.remove("active");
 
-  });
+    });
+
+
+  const screen =
+    document.getElementById(screenId);
+
+
+  if (screen) {
+
+    screen.classList.add("active");
+
+  }
+
 
   updateUI();
 
-  window.scrollTo(0, 0);
 }
 
 
-navigationButtons.forEach(button => {
-
-  button.addEventListener(
-    "click",
-    () => {
-
-      showScreen(
-        button.dataset.screen
-      );
-
-    }
-  );
-
-});
-
-
 /* =====================================================
-   UPDATE PROFILE
-===================================================== */
+   PROFILE
+   ===================================================== */
 
 function updateProfile() {
 
+  const level =
+    document.getElementById("levelProfile");
+
   const wallet =
-    document.getElementById(
-      "walletProfile"
-    );
+    document.getElementById("walletProfile");
 
   const xp =
-    document.getElementById(
-      "xpProfile"
-    );
+    document.getElementById("xpProfile");
 
   const rep =
-    document.getElementById(
-      "repProfile"
-    );
+    document.getElementById("repProfile");
 
   const missionsCompleted =
-    document.getElementById(
-      "missionsProfile"
-    );
+    document.getElementById("missionsProfile");
 
-  const level =
-    document.getElementById(
-      "levelProfile"
-    );
+
+  if (level) {
+
+    level.textContent = state.level;
+
+  }
 
 
   if (wallet) {
+
     wallet.textContent =
       money(state.wallet);
+
   }
+
 
   if (xp) {
-    xp.textContent =
-      state.xp;
+
+    xp.textContent = state.xp;
+
   }
+
 
   if (rep) {
+
     rep.textContent =
       state.reputation;
+
   }
+
 
   if (missionsCompleted) {
+
     missionsCompleted.textContent =
       state.missionsCompleted;
+
   }
 
-  if (level) {
-    level.textContent =
-      state.level;
-  }
 }
 
 
 /* =====================================================
-   UPDATE CAREER
-===================================================== */
+   GARAGE
+   ===================================================== */
+
+function updateGarage() {
+
+  const condition =
+    document.getElementById("busCondition");
+
+  const fuel =
+    document.getElementById("busFuel");
+
+  const capacity =
+    document.getElementById("busCapacity");
+
+
+  if (condition) {
+
+    condition.textContent =
+      state.bus.condition + "%";
+
+  }
+
+
+  if (fuel) {
+
+    fuel.textContent =
+      state.bus.fuel + "%";
+
+  }
+
+
+  if (capacity) {
+
+    capacity.textContent =
+      state.bus.capacity;
+
+  }
+
+}
+
+
+/* =====================================================
+   CAREER
+   ===================================================== */
 
 function updateCareer() {
 
   const level =
-    document.getElementById(
-      "careerLevel"
-    );
+    document.getElementById("careerLevel");
 
   const xp =
-    document.getElementById(
-      "careerXP"
-    );
+    document.getElementById("careerXP");
 
   const rep =
-    document.getElementById(
-      "careerRep"
-    );
+    document.getElementById("careerRep");
 
-  const completed =
-    document.getElementById(
-      "careerMissions"
-    );
+  const missionsCompleted =
+    document.getElementById("careerMissions");
 
 
   if (level) {
+
     level.textContent =
       state.level;
+
   }
+
 
   if (xp) {
+
     xp.textContent =
       state.xp;
+
   }
+
 
   if (rep) {
+
     rep.textContent =
       state.reputation;
+
   }
 
-  if (completed) {
-    completed.textContent =
+
+  if (missionsCompleted) {
+
+    missionsCompleted.textContent =
       state.missionsCompleted;
+
   }
+
 }
 
 
 /* =====================================================
-   MISSION TAG CLASS
-===================================================== */
+   MISSION TAG
+   ===================================================== */
 
 function tagClass(type) {
 
   if (type === "DIRECT") {
+
     return "tag direct";
+
   }
 
   if (type === "RESERVED") {
+
     return "tag reserved";
+
   }
 
   return "tag";
+
 }
 
 
 /* =====================================================
-   RENDER MISSION BOARD
-===================================================== */
+   RENDER MISSIONS
+   ===================================================== */
 
 function renderMissions() {
 
   const missionList =
-    document.getElementById(
-      "missionList"
-    );
+    document.getElementById("missionList");
+
 
   const missionCount =
-    document.getElementById(
-      "missionCount"
-    );
+    document.getElementById("missionCount");
 
 
   if (!missionList) {
+
     return;
+
   }
 
 
   missionList.innerHTML = "";
 
 
-  let availableCount = 0;
+  if (missionCount) {
+
+    missionCount.textContent =
+      missions.length;
+
+  }
 
 
   missions.forEach(mission => {
 
-    const unlocked =
-      state.level >=
-      mission.requiredLevel;
-
-
-    if (unlocked) {
-      availableCount++;
-    }
+    const locked =
+      state.level < mission.requiredLevel;
 
 
     const card =
-      document.createElement(
-        "div"
-      );
+      document.createElement("div");
+
 
     card.className =
       "mission-card" +
-      (
-        unlocked
-          ? ""
-          : " locked"
-      );
-
-
-    const difficulty =
-      mission.requiredLevel === 1
-        ? "★☆☆"
-        : mission.requiredLevel === 2
-        ? "★★☆"
-        : "★★★";
+      (locked ? " locked" : "");
 
 
     card.innerHTML = `
@@ -381,108 +511,98 @@ function renderMissions() {
         </span>
 
         <span class="difficulty">
-          ${difficulty}
+          Level ${mission.requiredLevel}
         </span>
 
       </div>
 
-      <h3 class="route">
-        ${mission.route}
-      </h3>
 
-      <p>
-        ${mission.description}
-      </p>
+      <div class="route">
 
-      <p class="route-info">
-        🛣️ ${mission.distance}
-      </p>
+        ${mission.from}
+
+        <span class="route-arrow">
+          →
+        </span>
+
+        ${mission.to}
+
+      </div>
+
+
+      <div class="route-info">
+
+        ${mission.distance}
+
+      </div>
+
 
       <div class="mission-data">
 
-        <span>
-          Gross Reward
-          <br>
-          <strong>
-            ${money(mission.grossReward)}
-          </strong>
-        </span>
+        <p>
+          <strong>Gross Reward:</strong>
+          ${money(mission.grossReward)}
+        </p>
 
-        <span>
-          RHS Share
-          <br>
-          <strong>
-            ${RHS_SHARE_PERCENT}%
-          </strong>
-        </span>
+        <p>
+          <strong>Fuel:</strong>
+          -${money(mission.fuel)}
+        </p>
+
+        <p>
+          <strong>Toll:</strong>
+          -${money(mission.toll)}
+        </p>
+
+        <p>
+          <strong>Repair:</strong>
+          -${money(mission.repair)}
+        </p>
+
+        <p>
+          <strong>RHS Share:</strong>
+          ${RHS_SHARE_PERCENT}%
+        </p>
 
       </div>
 
-      ${
-        unlocked
-          ? `
-            <button
-              class="primary mission-button"
-              data-mission-id="${mission.id}"
-            >
-              START MISSION
-            </button>
-          `
-          : `
-            <p class="lock-label">
-              🔒 Requires Career Level
-              ${mission.requiredLevel}
-            </p>
 
-            <button disabled>
-              LOCKED
-            </button>
-          `
+      ${
+        locked
+
+        ?
+
+        `
+        <div class="lock-label">
+          🔒 Requires Level ${mission.requiredLevel}
+        </div>
+        `
+
+        :
+
+        `
+        <button
+          onclick="startMission(${mission.id})"
+        >
+          START MISSION
+        </button>
+        `
+
       }
 
     `;
 
 
-    missionList.appendChild(
-      card
-    );
+    missionList.appendChild(card);
 
   });
 
-
-  if (missionCount) {
-    missionCount.textContent =
-      availableCount;
-  }
-
-
-  document
-    .querySelectorAll(
-      ".mission-button"
-    )
-    .forEach(button => {
-
-      button.addEventListener(
-        "click",
-        () => {
-
-          const id =
-            Number(
-              button.dataset.missionId
-            );
-
-          startMission(id);
-
-        }
-      );
-
-    });
 }
 
 
 /* =====================================================
    START MISSION
-===================================================== */
+   ===================================================== */
 
 function startMission(id) {
 
@@ -493,7 +613,9 @@ function startMission(id) {
 
 
   if (!mission) {
+
     return;
+
   }
 
 
@@ -501,40 +623,78 @@ function startMission(id) {
     state.level <
     mission.requiredLevel
   ) {
+
     return;
+
   }
 
 
   const rhsShare =
-    mission.grossReward *
-    (
+    Math.floor(
+      mission.grossReward *
       RHS_SHARE_PERCENT /
       100
     );
 
 
   const net =
-    mission.grossReward -
-    rhsShare -
-    mission.fuel -
-    mission.toll -
-    mission.repair;
+    mission.grossReward
+    - mission.fuel
+    - mission.toll
+    - mission.repair
+    - rhsShare;
 
 
-  state.wallet +=
-    net;
+  state.wallet += net;
 
-
-  state.xp +=
-    mission.xp;
-
+  state.xp += mission.xp;
 
   state.reputation +=
     mission.reputation;
 
+  state.missionsCompleted += 1;
 
-  state.missionsCompleted +=
-    1;
+
+  /* BUS EFFECTS */
+
+  state.bus.fuel -=
+    Math.min(
+      25,
+      Math.max(
+        5,
+        Math.floor(
+          mission.fuel /
+          500
+        )
+      )
+    );
+
+
+  state.bus.condition -=
+    Math.min(
+      10,
+      Math.max(
+        1,
+        Math.floor(
+          mission.repair /
+          500
+        )
+      )
+    );
+
+
+  if (state.bus.fuel < 0) {
+
+    state.bus.fuel = 0;
+
+  }
+
+
+  if (state.bus.condition < 0) {
+
+    state.bus.condition = 0;
+
+  }
 
 
   state.level =
@@ -543,8 +703,6 @@ function startMission(id) {
 
   saveState();
 
-  updateUI();
-
 
   const result =
     document.getElementById(
@@ -552,128 +710,113 @@ function startMission(id) {
     );
 
 
-  result.innerHTML = `
+  if (result) {
 
-    <h3 class="success">
-      MISSION COMPLETED ✓
-    </h3>
+    result.className =
+      "result success";
 
-    <p>
-      Route:
-      <strong>
-        ${mission.route}
-      </strong>
-    </p>
 
-    <p>
-      Gross Reward:
-      <strong>
+    result.innerHTML = `
+
+      <h3>Mission Completed!</h3>
+
+      <p>
+        <strong>Route:</strong>
+        ${mission.from} → ${mission.to}
+      </p>
+
+      <p>
+        <strong>Gross Reward:</strong>
         ${money(mission.grossReward)}
-      </strong>
-    </p>
+      </p>
 
-    <p>
-      Fuel:
-      <strong>
+      <p>
+        <strong>Fuel:</strong>
         -${money(mission.fuel)}
-      </strong>
-    </p>
+      </p>
 
-    <p>
-      Toll:
-      <strong>
+      <p>
+        <strong>Toll:</strong>
         -${money(mission.toll)}
-      </strong>
-    </p>
+      </p>
 
-    <p>
-      Repair:
-      <strong>
+      <p>
+        <strong>Repair:</strong>
         -${money(mission.repair)}
-      </strong>
-    </p>
+      </p>
 
-    <p>
-      RHS Travels Share:
-      <strong>
+      <p>
+        <strong>RHS Share:</strong>
         -${money(rhsShare)}
-      </strong>
-    </p>
+      </p>
 
-    <hr>
+      <hr>
 
-    <p>
-      Net Earnings:
-      <strong>
+      <p>
+        <strong>Your Net Earnings:</strong>
         ${money(net)}
-      </strong>
-    </p>
+      </p>
 
-    <p>
-      Wallet:
-      <strong>
-        ${money(state.wallet)}
-      </strong>
-    </p>
-
-    <p>
-      XP:
-      <strong>
+      <p>
+        <strong>XP:</strong>
         +${mission.xp}
-      </strong>
-    </p>
+      </p>
 
-    <p>
-      Reputation:
-      <strong>
+      <p>
+        <strong>Reputation:</strong>
         +${mission.reputation}
-      </strong>
-    </p>
+      </p>
 
-    <p>
-      Career Level:
-      <strong>
+      <hr>
+
+      <p>
+        <strong>Bus Fuel:</strong>
+        ${state.bus.fuel}%
+      </p>
+
+      <p>
+        <strong>Bus Condition:</strong>
+        ${state.bus.condition}%
+      </p>
+
+      <p>
+        <strong>Current Level:</strong>
         ${state.level}
-      </strong>
-    </p>
+      </p>
 
-  `;
+    `;
 
-
-  result.classList.remove(
-    "hidden"
-  );
+  }
 
 
-  result.scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
+  updateUI();
 
-
-  renderMissions();
 }
 
 
 /* =====================================================
    UPDATE EVERYTHING
-===================================================== */
+   ===================================================== */
 
 function updateUI() {
 
   state.level =
     calculateLevel();
 
+
   updateProfile();
+
+  updateGarage();
 
   updateCareer();
 
   renderMissions();
+
 }
 
 
 /* =====================================================
-   START
-===================================================== */
+   START GAME
+   ===================================================== */
 
 updateUI();
