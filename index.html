@@ -2,41 +2,129 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0b3b35">
   <title>RHS Transport Simulator</title>
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-  <main class="game">
-    <section class="hero">
-      <div class="badge">🇧🇩 BANGLADESH TRANSPORT SIMULATOR</div>
-      <h1>RHS Transport Simulator</h1>
-      <p>Start your journey with RHS Travels.</p>
-      <button id="startButton">START GAME</button>
+  <main class="app">
+
+    <section id="mainMenu" class="screen active">
+      <div class="brand">
+        <div class="logo">RHS</div>
+        <div class="badge">🇧🇩 BANGLADESH TRANSPORT SIMULATOR</div>
+        <h1>RHS Transport Simulator</h1>
+        <p>Start your career with RHS Travels.</p>
+      </div>
+
+      <div class="menu-card">
+        <button class="primary" data-screen="profile">START CAREER</button>
+        <button data-screen="company">RHS TRAVELS</button>
+        <button data-screen="garage">GARAGE</button>
+        <button data-screen="missions">MISSION BOARD</button>
+      </div>
     </section>
 
-    <section id="gamePanel" class="panel hidden">
-      <h2>Driver Profile</h2>
+    <section id="profile" class="screen">
+      <header>
+        <button class="back" data-screen="mainMenu">←</button>
+        <h2>Driver Profile</h2>
+      </header>
+
+      <div class="card">
+        <div class="profile-avatar">👤</div>
+        <h3>New Driver</h3>
+        <p class="muted">Career Level 1</p>
+      </div>
+
       <div class="stats">
-        <div><span>Company</span><strong>RHS Travels</strong></div>
-        <div><span>Wallet</span><strong id="wallet">৳0</strong></div>
-        <div><span>Bus</span><strong>Borrowed</strong></div>
+        <div class="stat"><span>Personal Wallet</span><strong id="walletProfile">৳0</strong></div>
+        <div class="stat"><span>XP</span><strong id="xpProfile">0</strong></div>
+        <div class="stat"><span>Reputation</span><strong id="repProfile">0</strong></div>
+        <div class="stat"><span>Owned Buses</span><strong>0</strong></div>
       </div>
-
-      <div class="mission">
-        <h2>First Mission</h2>
-        <p><strong>Route:</strong> Dhaka → Narsingdi</p>
-        <p><strong>Mode:</strong> Local</p>
-        <p><strong>Gross Reward:</strong> ৳20,000</p>
-
-        <button id="completeButton">COMPLETE MISSION</button>
-      </div>
-
-      <div id="result" class="result hidden"></div>
     </section>
+
+    <section id="company" class="screen">
+      <header>
+        <button class="back" data-screen="mainMenu">←</button>
+        <h2>RHS Travels</h2>
+      </header>
+
+      <div class="company-card">
+        <div class="company-logo">RHS</div>
+        <h3>RHS Travels</h3>
+        <p>Your starting employer.</p>
+        <p class="notice">Your first bus is <strong>borrowed FREE</strong>. You do not own it.</p>
+      </div>
+
+      <div class="card">
+        <h3>Career Rules</h3>
+        <p>• Complete RHS missions.</p>
+        <p>• Pay fuel, toll and repair expenses.</p>
+        <p>• Pay RHS Travels 25% of the gross mission reward.</p>
+        <p>• Keep the remaining net earnings.</p>
+      </div>
+    </section>
+
+    <section id="garage" class="screen">
+      <header>
+        <button class="back" data-screen="mainMenu">←</button>
+        <h2>Garage</h2>
+      </header>
+
+      <div class="bus-card">
+        <div class="bus-icon">🚌</div>
+        <div>
+          <h3>RHS Starter Bus</h3>
+          <p>Ownership: <strong>RHS Travels</strong></p>
+          <p>Status: <strong>Borrowed</strong></p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Important</h3>
+        <p>You have no personally owned bus yet.</p>
+        <p>Complete missions and save money to progress toward your own transport business.</p>
+      </div>
+    </section>
+
+    <section id="missions" class="screen">
+      <header>
+        <button class="back" data-screen="mainMenu">←</button>
+        <h2>Mission Board</h2>
+      </header>
+
+      <div class="mission-card">
+        <div class="mission-top">
+          <span class="tag">LOCAL</span>
+          <span class="difficulty">★☆☆</span>
+        </div>
+
+        <h3>Dhaka → Narsingdi</h3>
+        <p>Drive the borrowed RHS bus and complete your first local mission.</p>
+
+        <div class="mission-data">
+          <span>Gross Reward<br><strong>৳20,000</strong></span>
+          <span>RHS Share<br><strong>25%</strong></span>
+        </div>
+
+        <button id="completeMission" class="primary">COMPLETE MISSION</button>
+      </div>
+
+      <div id="missionResult" class="result hidden"></div>
+    </section>
+
   </main>
+
+  <nav class="bottom-nav">
+    <button data-screen="mainMenu">🏠<span>Home</span></button>
+    <button data-screen="profile">👤<span>Profile</span></button>
+    <button data-screen="garage">🚌<span>Garage</span></button>
+    <button data-screen="missions">📋<span>Missions</span></button>
+  </nav>
 
   <script src="app.js"></script>
 </body>
