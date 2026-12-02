@@ -1,17 +1,22 @@
-# RHS Transport Simulator v1.4
+# RHS Transport Simulator v1.5
 
-Bangladesh-themed phone-first driving prototype.
+Phone-first Bangladesh transport simulator prototype.
 
-New in v1.4:
-- Bangladesh-style traffic variety: car, CNG, motorcycle, truck
-- Roadside trees, houses, shops and fields
-- Animated roadside scenery
-- Existing steering, acceleration, braking, fuel, condition and mission progress
-- Destination finish indicator
-- Mission reward only after successful arrival
+New in v1.5:
+- Village road section
+- Busy market section
+- Highway section
+- Road construction section
+- Traffic light behavior in market section
+- Stop-sign visual
+- Road construction warning
+- Occasional roadside animal warning
+- Existing cars, CNG, motorcycle and truck traffic
+- Fuel, damage, steering, braking and mission progress remain active
+- Reward only after successful destination arrival
 
 Files:
-- index.html
-- style.css
-- app.js
-- README.md
+index.html
+style.css
+app.js
+README.md

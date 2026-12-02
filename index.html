@@ -12,6 +12,7 @@
   <div><h1>RHS Transport Simulator</h1><p>Bangladesh Transport Career</p></div>
   <div class="wallet">৳<span id="wallet">0</span></div>
 </header>
+
 <main>
 <section id="home" class="screen active">
   <div class="hero"><h2>Start Your Transport Career</h2><p>Begin as a driver with a free borrowed RHS Travels bus.</p><button onclick="showScreen('missions')">START CAREER</button></div>
@@ -27,15 +28,19 @@
 <div class="drive-top"><button class="small-button" onclick="endDrive()">✕ EXIT</button><div><h2 id="driveTitle">Driving</h2><p id="driveRoute">Route</p></div></div>
 <div class="drive-hud"><div><span>Speed</span><b><span id="driveSpeed">0</span> km/h</b></div><div><span>Distance</span><b><span id="driveDistance">0.0</span> km</b></div><div><span>Fuel</span><b><span id="driveFuel">100</span>%</b></div><div><span>Condition</span><b><span id="driveCondition">100</span>%</b></div></div>
 
-<div class="road-game">
+<div class="road-game" id="roadGame">
   <div class="sky"><div class="sun">☀️</div><div class="cloud cloud1">☁️</div><div class="cloud cloud2">☁️</div></div>
   <div class="land left-land"></div><div class="land right-land"></div>
-  <div class="scenery scenery-left">
-    <div class="tree tree-a">🌴</div><div class="house house-a">🏠</div><div class="shop shop-a">🏪</div>
-  </div>
-  <div class="scenery scenery-right">
-    <div class="tree tree-b">🌴</div><div class="house house-b">🏠</div><div class="shop shop-b">🏪</div>
-  </div>
+
+  <div class="section-label" id="sectionLabel">VILLAGE ROAD</div>
+  <div class="traffic-light" id="trafficLight"><span class="red"></span><span class="yellow"></span><span class="green"></span></div>
+  <div class="stop-sign" id="stopSign">🛑</div>
+  <div class="construction" id="construction">🚧</div>
+  <div class="animal" id="animal">🐄</div>
+
+  <div class="scenery scenery-left"><div class="tree tree-a">🌴</div><div class="house house-a">🏠</div><div class="shop shop-a">🏪</div></div>
+  <div class="scenery scenery-right"><div class="tree tree-b">🌴</div><div class="house house-b">🏠</div><div class="shop shop-b">🏪</div></div>
+
   <div class="road">
     <div class="road-line line-a"></div><div class="road-line line-b"></div><div class="road-line line-c"></div><div class="road-line line-d"></div>
     <div class="traffic traffic1" id="traffic1">🚗</div>
@@ -46,10 +51,11 @@
     <div class="destination-sign" id="destinationSign">🏁</div>
   </div>
 </div>
+
 <div id="roadMessage" class="road-message">Press ACCELERATE to start driving.</div>
 <div class="drive-stats"><div>Mission: <b id="driveMissionName">—</b></div><div>Progress: <b><span id="driveProgress">0</span>%</b></div></div>
 <div class="drive-controls"><button class="steer-button" onclick="steer(-1)">⬅️ LEFT</button><button class="brake-button" onclick="brake()">🛑 BRAKE</button><button class="accelerate-button" onclick="accelerate()">⚡ ACCELERATE</button><button class="steer-button" onclick="steer(1)">RIGHT ➡️</button></div>
-<p class="help">Bangladesh road traffic: cars, CNGs, motorcycles, pickups and trucks. Avoid collisions and reach the destination.</p>
+<p class="help">Village • market • highway • traffic lights • construction • roadside animals.</p>
 </div>
 </section>
 </main>
