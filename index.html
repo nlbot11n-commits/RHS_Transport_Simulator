@@ -23,9 +23,9 @@
 
   <main class="app">
 
-    <!-- ================================================= -->
+    <!-- ============================= -->
     <!-- MAIN MENU -->
-    <!-- ================================================= -->
+    <!-- ============================= -->
 
     <section id="mainMenu" class="screen active">
 
@@ -79,9 +79,9 @@
     </section>
 
 
-    <!-- ================================================= -->
-    <!-- DRIVER PROFILE -->
-    <!-- ================================================= -->
+    <!-- ============================= -->
+    <!-- PROFILE -->
+    <!-- ============================= -->
 
     <section id="profile" class="screen">
 
@@ -124,7 +124,6 @@
       <div class="stats">
 
         <div class="stat">
-
           <span>
             Personal Wallet
           </span>
@@ -132,12 +131,10 @@
           <strong id="walletProfile">
             ৳0
           </strong>
-
         </div>
 
 
         <div class="stat">
-
           <span>
             XP
           </span>
@@ -145,12 +142,10 @@
           <strong id="xpProfile">
             0
           </strong>
-
         </div>
 
 
         <div class="stat">
-
           <span>
             Reputation
           </span>
@@ -158,12 +153,10 @@
           <strong id="repProfile">
             0
           </strong>
-
         </div>
 
 
         <div class="stat">
-
           <span>
             Missions
           </span>
@@ -171,7 +164,6 @@
           <strong id="missionsProfile">
             0
           </strong>
-
         </div>
 
       </div>
@@ -216,9 +208,9 @@
     </section>
 
 
-    <!-- ================================================= -->
+    <!-- ============================= -->
     <!-- RHS TRAVELS -->
-    <!-- ================================================= -->
+    <!-- ============================= -->
 
     <section id="company" class="screen">
 
@@ -253,14 +245,11 @@
         </p>
 
         <p class="notice">
-
           Your first bus is
           <strong>
             BORROWED FREE
           </strong>.
-
           You do not own it.
-
         </p>
 
       </div>
@@ -301,9 +290,9 @@
     </section>
 
 
-    <!-- ================================================= -->
+    <!-- ============================= -->
     <!-- GARAGE -->
-    <!-- ================================================= -->
+    <!-- ============================= -->
 
     <section id="garage" class="screen">
 
@@ -381,10 +370,6 @@
           </strong>
         </p>
 
-        <p class="muted">
-          Complete missions to build your personal wealth.
-        </p>
-
       </div>
 
 
@@ -415,9 +400,9 @@
     </section>
 
 
-    <!-- ================================================= -->
+    <!-- ============================= -->
     <!-- MISSION BOARD -->
-    <!-- ================================================= -->
+    <!-- ============================= -->
 
     <section id="missions" class="screen">
 
@@ -437,123 +422,23 @@
       </header>
 
 
-      <!-- LOCAL -->
+      <div class="card">
 
-      <div class="mission-card">
-
-        <div class="mission-top">
-
-          <span class="tag">
-            LOCAL
-          </span>
-
-          <span class="difficulty">
-            ★☆☆
-          </span>
-
-        </div>
-
-
-        <h3>
-          Dhaka → Narsingdi
-        </h3>
-
-        <p>
-          Local passenger service using the borrowed RHS bus.
+        <p class="muted">
+          Choose a transport mission.
         </p>
 
-
-        <div class="mission-data">
-
-          <span>
-            Gross Reward
-            <br>
-            <strong>
-              ৳20,000
-            </strong>
-          </span>
-
-          <span>
-            RHS Share
-            <br>
-            <strong>
-              25%
-            </strong>
-          </span>
-
-        </div>
-
-
-        <button
-          id="completeMission"
-          class="primary"
-        >
-          COMPLETE MISSION
-        </button>
+        <p>
+          Available missions:
+          <strong id="missionCount">
+            0
+          </strong>
+        </p>
 
       </div>
 
 
-      <!-- DIRECT -->
-
-      <div class="mission-card locked">
-
-        <div class="mission-top">
-
-          <span class="tag">
-            DIRECT
-          </span>
-
-          <span class="difficulty">
-            ★★☆
-          </span>
-
-        </div>
-
-        <h3>
-          Dhaka → Cumilla
-        </h3>
-
-        <p>
-          Terminal-to-terminal service.
-        </p>
-
-        <button disabled>
-          🔒 LOCKED
-        </button>
-
-      </div>
-
-
-      <!-- RESERVED -->
-
-      <div class="mission-card locked">
-
-        <div class="mission-top">
-
-          <span class="tag">
-            RESERVED
-          </span>
-
-          <span class="difficulty">
-            ★★★
-          </span>
-
-        </div>
-
-        <h3>
-          Private Tour
-        </h3>
-
-        <p>
-          Reserved passenger transport.
-        </p>
-
-        <button disabled>
-          🔒 LOCKED
-        </button>
-
-      </div>
+      <div id="missionList"></div>
 
 
       <div
@@ -564,9 +449,9 @@
     </section>
 
 
-    <!-- ================================================= -->
+    <!-- ============================= -->
     <!-- CAREER -->
-    <!-- ================================================= -->
+    <!-- ============================= -->
 
     <section id="career" class="screen">
 
@@ -655,31 +540,31 @@
       <div class="card">
 
         <h3>
-          Future Features
+          Future Services
         </h3>
 
         <p>
-          🚌 Bus Market
+          🚌 Bus Transport
         </p>
 
         <p>
-          👨‍✈️ Driver Market
+          🚐 Microbus
         </p>
 
         <p>
-          🏢 Company Registration
+          🚕 Taxi
         </p>
 
         <p>
-          🚕 Taxi Services
+          🚙 Car / SUV
         </p>
 
         <p>
-          🚐 Microbus Services
+          ✈️ Airport Service
         </p>
 
         <p>
-          ✈️ Airport Services
+          🏨 Tour / Corporate Transport
         </p>
 
       </div>
@@ -689,9 +574,9 @@
   </main>
 
 
-  <!-- ================================================= -->
+  <!-- ============================= -->
   <!-- BOTTOM NAVIGATION -->
-  <!-- ================================================= -->
+  <!-- ============================= -->
 
   <nav class="bottom-nav">
 
