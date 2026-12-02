@@ -82,6 +82,13 @@
 
 
     <button
+      onclick="showScreen('market')"
+    >
+      BUS MARKET
+    </button>
+
+
+    <button
       onclick="showScreen('missions')"
     >
       MISSION BOARD
@@ -111,38 +118,50 @@
 
   <section class="panel">
 
-    <h2>Driver Profile</h2>
+    <h2>
+      Driver Profile
+    </h2>
 
 
     <div class="profile-card">
 
       <p>
         <strong>Level:</strong>
-        <span id="levelProfile">1</span>
+        <span id="levelProfile">
+          1
+        </span>
       </p>
 
 
       <p>
         <strong>Wallet:</strong>
-        <span id="walletProfile">৳0</span>
+        <span id="walletProfile">
+          ৳0
+        </span>
       </p>
 
 
       <p>
         <strong>XP:</strong>
-        <span id="xpProfile">0</span>
+        <span id="xpProfile">
+          0
+        </span>
       </p>
 
 
       <p>
         <strong>Reputation:</strong>
-        <span id="repProfile">0</span>
+        <span id="repProfile">
+          0
+        </span>
       </p>
 
 
       <p>
         <strong>Missions Completed:</strong>
-        <span id="missionsProfile">0</span>
+        <span id="missionsProfile">
+          0
+        </span>
       </p>
 
     </div>
@@ -164,7 +183,10 @@
 
   <section class="panel">
 
-    <h2>RHS Travels</h2>
+    <h2>
+      RHS Travels
+    </h2>
+
 
     <p>
       Your starting employer.
@@ -173,7 +195,9 @@
 
     <div class="company-card">
 
-      <h3>RHS Travels</h3>
+      <h3>
+        RHS Travels
+      </h3>
 
 
       <p>
@@ -218,218 +242,55 @@
 
   <section class="panel">
 
-    <h2>My Garage</h2>
+    <h2>
+      My Garage
+    </h2>
 
 
-    <!-- STARTER BUS -->
+    <div id="garageBusList"></div>
 
-    <div class="bus-card">
 
-      <div class="bus-header">
+    <div
+      id="garageMessage"
+      class="result hidden"
+    ></div>
 
-        <div>
+  </section>
 
-          <h3>
-            RHS Starter Bus
-          </h3>
+</main>
 
 
-          <span class="bus-status borrowed">
-            BORROWED
-          </span>
 
-        </div>
+<!-- ================================================= -->
+<!-- BUS MARKET -->
+<!-- ================================================= -->
 
-      </div>
+<main
+  id="market"
+  class="screen"
+>
 
+  <section class="panel">
 
+    <h2>
+      Bus Market
+    </h2>
 
-      <div class="bus-info">
 
-        <p>
-          <strong>Ownership:</strong>
-          RHS Travels
-        </p>
+    <p>
+      Purchase your own buses as your career grows.
+    </p>
 
 
-        <p>
-          <strong>Status:</strong>
-          Free to Borrow
-        </p>
+    <div
+      id="busMarketList"
+    ></div>
 
 
-        <p>
-          <strong>Condition:</strong>
-          <span id="busCondition">
-            100%
-          </span>
-        </p>
-
-
-        <p>
-          <strong>Fuel:</strong>
-          <span id="busFuel">
-            100%
-          </span>
-        </p>
-
-
-        <p>
-          <strong>Passenger Capacity:</strong>
-          <span id="busCapacity">
-            40
-          </span>
-        </p>
-
-      </div>
-
-
-
-      <!-- BUS ACTIONS -->
-
-      <div class="bus-actions">
-
-        <button
-          onclick="repairBus()"
-        >
-          🔧 REPAIR BUS
-        </button>
-
-
-        <button
-          onclick="refuelBus()"
-        >
-          ⛽ REFUEL BUS
-        </button>
-
-      </div>
-
-
-
-      <div
-        id="garageMessage"
-        class="result hidden"
-      ></div>
-
-
-
-      <div class="bus-note">
-
-        <p>
-          This bus is provided by RHS Travels
-          for your starting career.
-        </p>
-
-
-        <p>
-          You do not own this bus.
-        </p>
-
-
-        <p>
-          Repair and fuel costs are paid
-          by the driver.
-        </p>
-
-      </div>
-
-    </div>
-
-
-
-    <!-- BUS MARKET -->
-
-    <div class="locked-card">
-
-      <h3>
-        🔒 Bus Market
-      </h3>
-
-
-      <p>
-        Buy your own buses after unlocking
-        the Bus Market.
-      </p>
-
-
-      <p>
-        Different buses will have different:
-      </p>
-
-
-      <ul>
-
-        <li>
-          Purchase prices
-        </li>
-
-        <li>
-          Passenger capacity
-        </li>
-
-        <li>
-          Fuel economy
-        </li>
-
-        <li>
-          Condition
-        </li>
-
-        <li>
-          Maintenance costs
-        </li>
-
-      </ul>
-
-
-      <span class="lock-label">
-        COMING LATER
-      </span>
-
-    </div>
-
-
-
-    <!-- BUS UPGRADES -->
-
-    <div class="locked-card">
-
-      <h3>
-        🔒 Bus Upgrades
-      </h3>
-
-
-      <p>
-        Upgrade your buses in the future.
-      </p>
-
-
-      <ul>
-
-        <li>
-          Engine
-        </li>
-
-        <li>
-          Comfort
-        </li>
-
-        <li>
-          Fuel efficiency
-        </li>
-
-        <li>
-          Passenger capacity
-        </li>
-
-      </ul>
-
-
-      <span class="lock-label">
-        COMING LATER
-      </span>
-
-    </div>
+    <div
+      id="marketMessage"
+      class="result hidden"
+    ></div>
 
   </section>
 
@@ -461,7 +322,9 @@
     </p>
 
 
-    <div id="missionList"></div>
+    <div
+      id="missionList"
+    ></div>
 
 
     <div
@@ -629,7 +492,9 @@
     onclick="showScreen('home')"
   >
     🏠
-    <span>Home</span>
+    <span>
+      Home
+    </span>
   </button>
 
 
@@ -637,7 +502,9 @@
     onclick="showScreen('profile')"
   >
     👤
-    <span>Profile</span>
+    <span>
+      Profile
+    </span>
   </button>
 
 
@@ -645,7 +512,19 @@
     onclick="showScreen('garage')"
   >
     🚌
-    <span>Garage</span>
+    <span>
+      Garage
+    </span>
+  </button>
+
+
+  <button
+    onclick="showScreen('market')"
+  >
+    🏪
+    <span>
+      Market
+    </span>
   </button>
 
 
@@ -653,7 +532,9 @@
     onclick="showScreen('missions')"
   >
     📋
-    <span>Missions</span>
+    <span>
+      Missions
+    </span>
   </button>
 
 </nav>
