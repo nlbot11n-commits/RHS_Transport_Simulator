@@ -1,16 +1,17 @@
-# RHS Transport Simulator v1.3
+# RHS Transport Simulator v1.4
 
-Phone-first web prototype.
+Bangladesh-themed phone-first driving prototype.
 
-v1.3 improves the driving screen with:
-- smoother speed changes
-- better steering lanes
-- multiple traffic vehicles
-- collision damage
-- moving road and scenery
-- destination finish indicator
-- fuel and condition HUD
-- mission progress
-- reward only after reaching destination
+New in v1.4:
+- Bangladesh-style traffic variety: car, CNG, motorcycle, truck
+- Roadside trees, houses, shops and fields
+- Animated roadside scenery
+- Existing steering, acceleration, braking, fuel, condition and mission progress
+- Destination finish indicator
+- Mission reward only after successful arrival
 
-Files: index.html, style.css, app.js, README.md
+Files:
+- index.html
+- style.css
+- app.js
+- README.md

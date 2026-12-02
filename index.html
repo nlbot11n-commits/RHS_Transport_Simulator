@@ -12,121 +12,48 @@
   <div><h1>RHS Transport Simulator</h1><p>Bangladesh Transport Career</p></div>
   <div class="wallet">৳<span id="wallet">0</span></div>
 </header>
-
 <main>
 <section id="home" class="screen active">
-  <div class="hero">
-    <h2>Start Your Transport Career</h2>
-    <p>Begin as a driver with a free borrowed RHS Travels bus.</p>
-    <button onclick="showScreen('missions')">START CAREER</button>
-  </div>
-  <div class="card">
-    <h3>Driver Profile</h3>
-    <p>Level: <b id="level">1</b></p>
-    <p>XP: <b id="xp">0</b></p>
-    <p>Reputation: <b id="reputation">0</b></p>
-    <p>Missions Completed: <b id="missionsCompleted">0</b></p>
-  </div>
+  <div class="hero"><h2>Start Your Transport Career</h2><p>Begin as a driver with a free borrowed RHS Travels bus.</p><button onclick="showScreen('missions')">START CAREER</button></div>
+  <div class="card"><h3>Driver Profile</h3><p>Level: <b id="level">1</b></p><p>XP: <b id="xp">0</b></p><p>Reputation: <b id="reputation">0</b></p><p>Missions Completed: <b id="missionsCompleted">0</b></p></div>
 </section>
-
-<section id="rhs" class="screen">
-  <h2>RHS Travels</h2>
-  <div class="card">
-    <h3>Starting Employer</h3>
-    <p>You work for RHS Travels as a driver.</p>
-    <p>Bus: <b>RHS Starter Bus</b></p>
-    <p>Ownership: <b>RHS Travels</b></p>
-    <p>Your share: <b>75%</b> after mission costs.</p>
-  </div>
-</section>
-
-<section id="garage" class="screen">
-  <h2>Garage</h2>
-  <div class="card">
-    <h3>🚌 RHS Starter Bus</h3>
-    <p>Status: <b>BORROWED</b></p>
-    <p>Ownership: <b>RHS Travels</b></p>
-    <p>Condition: <b id="condition">100</b>%</p>
-    <p>Fuel: <b id="fuel">100</b>%</p>
-    <p>Capacity: <b>40 passengers</b></p>
-    <div class="actions">
-      <button onclick="repairBus()">🔧 REPAIR</button>
-      <button onclick="refuelBus()">⛽ REFUEL</button>
-    </div>
-    <p id="garageMessage" class="message"></p>
-  </div>
-  <div class="card locked"><h3>🚌 Bus Market</h3><p>Unlock at Level 3.</p></div>
-</section>
-
-<section id="missions" class="screen">
-  <div class="section-head"><h2>Mission Board</h2><span id="missionCount"></span></div>
-  <p class="hint">Choose a mission and press <b>START DRIVING</b>. Money is awarded only after reaching the destination.</p>
-  <div id="missionList"></div>
-  <div id="missionResult" class="result hidden"></div>
-</section>
-
-<section id="career" class="screen">
-  <h2>Career</h2>
-  <div class="card">
-    <h3>Driver → Bus Operator → Company Owner</h3>
-    <p>Complete missions, earn XP and reputation, and unlock your own transport company.</p>
-    <p>Level 1: Starter Driver</p><p>Level 2: More missions</p>
-    <p>Level 3: Bus Market</p><p>Higher levels: Direct and Reserved growth</p>
-  </div>
-</section>
+<section id="rhs" class="screen"><h2>RHS Travels</h2><div class="card"><h3>Starting Employer</h3><p>You work for RHS Travels as a driver.</p><p>Bus: <b>RHS Starter Bus</b></p><p>Ownership: <b>RHS Travels</b></p><p>Your share: <b>75%</b> after mission costs.</p></div></section>
+<section id="garage" class="screen"><h2>Garage</h2><div class="card"><h3>🚌 RHS Starter Bus</h3><p>Status: <b>BORROWED</b></p><p>Ownership: <b>RHS Travels</b></p><p>Condition: <b id="condition">100</b>%</p><p>Fuel: <b id="fuel">100</b>%</p><p>Capacity: <b>40 passengers</b></p><div class="actions"><button onclick="repairBus()">🔧 REPAIR</button><button onclick="refuelBus()">⛽ REFUEL</button></div><p id="garageMessage" class="message"></p></div><div class="card locked"><h3>🚌 Bus Market</h3><p>Unlock at Level 3.</p></div></section>
+<section id="missions" class="screen"><div class="section-head"><h2>Mission Board</h2><span id="missionCount"></span></div><p class="hint">Choose a mission and press <b>START DRIVING</b>. Money is awarded only after reaching the destination.</p><div id="missionList"></div><div id="missionResult" class="result hidden"></div></section>
+<section id="career" class="screen"><h2>Career</h2><div class="card"><h3>Driver → Bus Operator → Company Owner</h3><p>Complete missions, earn XP and reputation, and unlock your own transport company.</p><p>Level 1: Starter Driver</p><p>Level 2: More missions</p><p>Level 3: Bus Market</p><p>Higher levels: Direct and Reserved growth</p></div></section>
 
 <section id="drive" class="screen">
-  <div class="drive-panel">
-    <div class="drive-top">
-      <button class="small-button" onclick="endDrive()">✕ EXIT</button>
-      <div><h2 id="driveTitle">Driving</h2><p id="driveRoute">Route</p></div>
-    </div>
+<div class="drive-panel">
+<div class="drive-top"><button class="small-button" onclick="endDrive()">✕ EXIT</button><div><h2 id="driveTitle">Driving</h2><p id="driveRoute">Route</p></div></div>
+<div class="drive-hud"><div><span>Speed</span><b><span id="driveSpeed">0</span> km/h</b></div><div><span>Distance</span><b><span id="driveDistance">0.0</span> km</b></div><div><span>Fuel</span><b><span id="driveFuel">100</span>%</b></div><div><span>Condition</span><b><span id="driveCondition">100</span>%</b></div></div>
 
-    <div class="drive-hud">
-      <div><span>Speed</span><b><span id="driveSpeed">0</span> km/h</b></div>
-      <div><span>Distance</span><b><span id="driveDistance">0.0</span> km</b></div>
-      <div><span>Fuel</span><b><span id="driveFuel">100</span>%</b></div>
-      <div><span>Condition</span><b><span id="driveCondition">100</span>%</b></div>
-    </div>
-
-    <div class="road-game" id="roadGame">
-      <div class="road-sky"><div class="cloud cloud1">☁️</div><div class="cloud cloud2">☁️</div></div>
-      <div class="road-side left-side"></div><div class="road-side right-side"></div>
-      <div class="road">
-        <div class="road-line line-a"></div><div class="road-line line-b"></div>
-        <div class="road-line line-c"></div><div class="road-line line-d"></div>
-        <div class="traffic-car traffic1" id="traffic1">🚗</div>
-        <div class="traffic-car traffic2" id="traffic2">🚙</div>
-        <div class="player-bus" id="playerBus">🚌</div>
-        <div class="destination-sign" id="destinationSign">🏁</div>
-      </div>
-    </div>
-
-    <div id="roadMessage" class="road-message">Press ACCELERATE to start driving.</div>
-
-    <div class="drive-stats">
-      <div>Mission: <b id="driveMissionName">—</b></div>
-      <div>Progress: <b><span id="driveProgress">0</span>%</b></div>
-    </div>
-
-    <div class="drive-controls">
-      <button class="steer-button" onclick="steer(-1)">⬅️ LEFT</button>
-      <button class="brake-button" onclick="brake()">🛑 BRAKE</button>
-      <button class="accelerate-button" onclick="accelerate()">⚡ ACCELERATE</button>
-      <button class="steer-button" onclick="steer(1)">RIGHT ➡️</button>
-    </div>
-    <p class="help">Steer around traffic, control your speed, and reach the finish line safely.</p>
+<div class="road-game">
+  <div class="sky"><div class="sun">☀️</div><div class="cloud cloud1">☁️</div><div class="cloud cloud2">☁️</div></div>
+  <div class="land left-land"></div><div class="land right-land"></div>
+  <div class="scenery scenery-left">
+    <div class="tree tree-a">🌴</div><div class="house house-a">🏠</div><div class="shop shop-a">🏪</div>
   </div>
+  <div class="scenery scenery-right">
+    <div class="tree tree-b">🌴</div><div class="house house-b">🏠</div><div class="shop shop-b">🏪</div>
+  </div>
+  <div class="road">
+    <div class="road-line line-a"></div><div class="road-line line-b"></div><div class="road-line line-c"></div><div class="road-line line-d"></div>
+    <div class="traffic traffic1" id="traffic1">🚗</div>
+    <div class="traffic traffic2" id="traffic2">🛺</div>
+    <div class="traffic traffic3" id="traffic3">🏍️</div>
+    <div class="traffic traffic4" id="traffic4">🚚</div>
+    <div class="player-bus" id="playerBus">🚌</div>
+    <div class="destination-sign" id="destinationSign">🏁</div>
+  </div>
+</div>
+<div id="roadMessage" class="road-message">Press ACCELERATE to start driving.</div>
+<div class="drive-stats"><div>Mission: <b id="driveMissionName">—</b></div><div>Progress: <b><span id="driveProgress">0</span>%</b></div></div>
+<div class="drive-controls"><button class="steer-button" onclick="steer(-1)">⬅️ LEFT</button><button class="brake-button" onclick="brake()">🛑 BRAKE</button><button class="accelerate-button" onclick="accelerate()">⚡ ACCELERATE</button><button class="steer-button" onclick="steer(1)">RIGHT ➡️</button></div>
+<p class="help">Bangladesh road traffic: cars, CNGs, motorcycles, pickups and trucks. Avoid collisions and reach the destination.</p>
+</div>
 </section>
 </main>
-
-<nav class="bottom-nav">
-<button onclick="showScreen('home')">🏠<span>Home</span></button>
-<button onclick="showScreen('rhs')">🏢<span>RHS</span></button>
-<button onclick="showScreen('garage')">🚌<span>Garage</span></button>
-<button onclick="showScreen('missions')">📋<span>Missions</span></button>
-<button onclick="showScreen('career')">⭐<span>Career</span></button>
-</nav>
+<nav class="bottom-nav"><button onclick="showScreen('home')">🏠<span>Home</span></button><button onclick="showScreen('rhs')">🏢<span>RHS</span></button><button onclick="showScreen('garage')">🚌<span>Garage</span></button><button onclick="showScreen('missions')">📋<span>Missions</span></button><button onclick="showScreen('career')">⭐<span>Career</span></button></nav>
 <script src="app.js"></script>
 </body>
 </html>

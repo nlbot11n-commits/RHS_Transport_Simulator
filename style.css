@@ -6,36 +6,23 @@ button{border:0;border-radius:12px;padding:13px 16px;font-weight:700;cursor:poin
 main{max-width:700px;margin:auto;padding:16px}.screen{display:none}.screen.active{display:block}
 .hero,.card{background:#0d2b20;border:1px solid #20533f;border-radius:18px;padding:20px;margin-bottom:15px;box-shadow:0 8px 20px #0003}
 .hero{text-align:center}.hero h2{margin-top:0}.hero button{width:100%;background:#d5a928;color:#14200f}
-.card h3{margin-top:0}.card p{color:#c8ddd1;line-height:1.5}
-.section-head{display:flex;justify-content:space-between;align-items:center}.hint{color:#a9cbbb;font-size:14px}
-.mission-card{background:#0d2b20;border:1px solid #20533f;border-radius:18px;padding:16px;margin:12px 0}
-.mission-card h3{margin:0 0 8px}.route{font-size:18px;font-weight:800}.tag{display:inline-block;padding:5px 8px;border-radius:8px;background:#194f3a;margin:7px 5px 7px 0;font-size:12px}
-.mission-data{display:grid;grid-template-columns:1fr 1fr;gap:7px;color:#b9d0c4;font-size:13px;margin:10px 0}
-.mission-card button{width:100%;background:#d5a928;color:#14200f}.locked{opacity:.55}
-.actions{display:flex;gap:8px}.actions button{flex:1;background:#1a6a4c;color:#fff}.message{font-weight:700}
-.result{padding:16px;border-radius:15px;background:#143d2d;border:1px solid #2c7a59}.hidden{display:none}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#062219;border-top:1px solid #20533f;display:flex;justify-content:space-around;padding:8px}
-.bottom-nav button{background:transparent;color:#cce2d5;padding:6px 10px;font-size:12px}.bottom-nav span{display:block;margin-top:3px}
-
-.drive-panel{background:#0a241b;border-radius:18px;padding:12px;border:1px solid #20533f}
-.drive-top{display:flex;gap:10px;align-items:center}.drive-top h2{margin:0;font-size:19px}.drive-top p{margin:3px 0;color:#9ebcaf;font-size:13px}.small-button{background:#183f30;color:white;padding:9px 11px}
+.card h3{margin-top:0}.card p{color:#c8ddd1;line-height:1.5}.section-head{display:flex;justify-content:space-between;align-items:center}.hint{color:#a9cbbb;font-size:14px}
+.mission-card{background:#0d2b20;border:1px solid #20533f;border-radius:18px;padding:16px;margin:12px 0}.mission-card h3{margin:0 0 8px}.route{font-size:18px;font-weight:800}.tag{display:inline-block;padding:5px 8px;border-radius:8px;background:#194f3a;margin:7px 5px 7px 0;font-size:12px}
+.mission-data{display:grid;grid-template-columns:1fr 1fr;gap:7px;color:#b9d0c4;font-size:13px;margin:10px 0}.mission-card button{width:100%;background:#d5a928;color:#14200f}.locked{opacity:.55}
+.actions{display:flex;gap:8px}.actions button{flex:1;background:#1a6a4c;color:#fff}.message{font-weight:700}.result{padding:16px;border-radius:15px;background:#143d2d;border:1px solid #2c7a59}.hidden{display:none}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#062219;border-top:1px solid #20533f;display:flex;justify-content:space-around;padding:8px}.bottom-nav button{background:transparent;color:#cce2d5;padding:6px 10px;font-size:12px}.bottom-nav span{display:block;margin-top:3px}
+.drive-panel{background:#0a241b;border-radius:18px;padding:12px;border:1px solid #20533f}.drive-top{display:flex;gap:10px;align-items:center}.drive-top h2{margin:0;font-size:19px}.drive-top p{margin:3px 0;color:#9ebcaf;font-size:13px}.small-button{background:#183f30;color:white;padding:9px 11px}
 .drive-hud{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}.drive-hud div{background:#0f3325;padding:9px 5px;border-radius:10px;text-align:center}.drive-hud span{display:block;font-size:11px;color:#a8c4b5}.drive-hud b{font-size:14px}
-.road-game{height:430px;position:relative;overflow:hidden;border-radius:16px;background:#7eb5d0}
-.road-sky{height:45%;background:linear-gradient(#78b9dc,#c8d9d8);position:relative;overflow:hidden}
-.cloud{position:absolute;font-size:30px;opacity:.8}.cloud1{left:12%;top:18px}.cloud2{right:15%;top:55px}
-.road-side{position:absolute;bottom:0;width:22%;height:62%;background:repeating-linear-gradient(0deg,#315e34 0 24px,#47783f 24px 45px);z-index:1}
-.left-side{left:0}.right-side{right:0}
-.road{position:absolute;bottom:0;left:21%;width:58%;height:72%;background:#30353a;clip-path:polygon(34% 0,66% 0,100% 100%,0 100%);overflow:hidden;z-index:2}
-.road:before,.road:after{content:"";position:absolute;top:0;width:7px;height:100%;background:#e7e0b2}.road:before{left:10%}.road:after{right:10%}
-.road-line{position:absolute;width:7px;height:55px;background:#eee;left:calc(50% - 3px);animation:roadMove .55s linear infinite}
-.line-a{top:-70px}.line-b{top:60px}.line-c{top:190px}.line-d{top:320px}
+.road-game{height:430px;position:relative;overflow:hidden;border-radius:16px;background:#78b4d0}.sky{height:45%;background:linear-gradient(#78b9dc,#c8d9d8);position:relative;overflow:hidden}.sun{position:absolute;right:12%;top:18px;font-size:34px}.cloud{position:absolute;font-size:28px;opacity:.8}.cloud1{left:12%;top:22px}.cloud2{left:60%;top:62px}
+.land{position:absolute;bottom:0;height:60%;width:23%;background:repeating-linear-gradient(0deg,#2e6535 0 22px,#4a7d42 22px 44px);z-index:1}.left-land{left:0}.right-land{right:0}
+.road{position:absolute;bottom:0;left:21%;width:58%;height:72%;background:#30353a;clip-path:polygon(34% 0,66% 0,100% 100%,0 100%);overflow:hidden;z-index:4}.road:before,.road:after{content:"";position:absolute;top:0;width:7px;height:100%;background:#e7e0b2}.road:before{left:10%}.road:after{right:10%}
+.road-line{position:absolute;width:7px;height:55px;background:#eee;left:calc(50% - 3px);animation:roadMove .55s linear infinite}.line-a{top:-70px}.line-b{top:60px}.line-c{top:190px}.line-d{top:320px}
 @keyframes roadMove{from{transform:translateY(-110px)}to{transform:translateY(130px)}}
-.player-bus,.traffic-car{position:absolute;font-size:42px;z-index:5;transition:left .18s,top .18s,bottom .18s}
-.player-bus{bottom:25px;left:calc(50% - 21px);filter:drop-shadow(0 4px 2px #0008)}
-.traffic-car{top:-70px;font-size:35px}.traffic1{left:calc(50% - 18px)}.traffic2{left:24%}
-.destination-sign{position:absolute;top:-80px;left:calc(50% - 18px);font-size:34px;z-index:4;display:none}
-.road-message{text-align:center;background:#123a2a;padding:9px;margin:9px 0;border-radius:10px;color:#d9eee3}
-.drive-stats{display:flex;justify-content:space-between;background:#0e3023;border-radius:10px;padding:10px;margin-bottom:9px;font-size:13px}
-.drive-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}.steer-button{background:#1d6248;color:white}.brake-button{background:#a34334;color:white}.accelerate-button{background:#d5a928;color:#14200f}
-.help{text-align:center;color:#91ae9f;font-size:12px}
-@media(max-width:480px){.drive-hud div{padding:7px 2px}.drive-hud b{font-size:12px}.road-game{height:390px}.road{left:15%;width:70%}.road-side{width:15%}}
+.scenery{position:absolute;z-index:3;width:21%;height:55%;bottom:7%;overflow:hidden}.scenery-left{left:0}.scenery-right{right:0}.tree,.house,.shop{position:absolute;font-size:30px;animation:sceneryMove 2.2s linear infinite}.tree-a{left:10%;top:5%}.house-a{right:3%;top:30%}.shop-a{left:8%;top:58%}.tree-b{right:10%;top:12%}.house-b{left:2%;top:34%}.shop-b{right:5%;top:62%}
+@keyframes sceneryMove{from{transform:translateY(-15px)}to{transform:translateY(25px)}}
+.traffic{position:absolute;font-size:34px;z-index:6;transition:left .18s,top .1s;filter:drop-shadow(0 3px 2px #0008)}.traffic1{left:calc(50% - 18px)}.traffic2{left:18%}.traffic3{left:68%}.traffic4{left:calc(50% - 18px)}
+.player-bus{position:absolute;bottom:25px;left:calc(50% - 21px);font-size:42px;z-index:7;transition:left .18s;filter:drop-shadow(0 4px 2px #0008)}
+.destination-sign{position:absolute;top:-80px;left:calc(50% - 18px);font-size:34px;z-index:5;display:none}
+.road-message{text-align:center;background:#123a2a;padding:9px;margin:9px 0;border-radius:10px;color:#d9eee3}.drive-stats{display:flex;justify-content:space-between;background:#0e3023;border-radius:10px;padding:10px;margin-bottom:9px;font-size:13px}
+.drive-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}.steer-button{background:#1d6248;color:white}.brake-button{background:#a34334;color:white}.accelerate-button{background:#d5a928;color:#14200f}.help{text-align:center;color:#91ae9f;font-size:12px}
+@media(max-width:480px){.drive-hud div{padding:7px 2px}.drive-hud b{font-size:12px}.road-game{height:390px}.road{left:15%;width:70%}.land{width:15%}.scenery{width:18%}}
