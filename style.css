@@ -1,6 +1,6 @@
 /* =====================================================
    RHS TRANSPORT SIMULATOR
-   v0.5
+   v0.6
    ===================================================== */
 
 * {
@@ -186,6 +186,52 @@ button {
   margin: 9px 0;
   color: #d9ebe8;
 }
+
+
+/* =====================================================
+   BUS ACTIONS
+   ===================================================== */
+
+.bus-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.bus-actions button {
+  flex: 1;
+  margin: 0;
+  padding: 12px 8px;
+  font-size: 12px;
+}
+
+.bus-actions button:first-child {
+  background: #a66b18;
+}
+
+.bus-actions button:last-child {
+  background: #176b7a;
+}
+
+
+/* =====================================================
+   GARAGE MESSAGE
+   ===================================================== */
+
+#garageMessage {
+  margin-top: 12px;
+}
+
+#garageMessage.success {
+  display: block;
+  background: #123d2e;
+  border: 1px solid #277a59;
+}
+
+
+/* =====================================================
+   BUS NOTE
+   ===================================================== */
 
 .bus-note {
   margin-top: 14px;
@@ -452,6 +498,14 @@ button {
 
   .bus-header h3 {
     font-size: 18px;
+  }
+
+  .bus-actions {
+    gap: 7px;
+  }
+
+  .bus-actions button {
+    font-size: 11px;
   }
 
 }
