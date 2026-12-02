@@ -128,7 +128,7 @@
     <span>📍 <b id="distance">0</b> km</span>
     <span>⛽ <b id="fuel">100</b>%</span>
     <span>🔧 <b id="condition">100</b>%</span>
-    <span>👥 <b id="passengers">0</b>/40</span>
+    <span>👥 <b id="passengers">0</b>/40</span><span>💰 ৳<b id="fareEarned">0</b></span>
   </div>
 
   <div class="route-panel">
@@ -164,7 +164,12 @@
     </div>
   </div>
 
-  <div id="roadMessage" class="road-message">Drive carefully.</div>
+  <div class="passenger-panel">
+  <span>Waiting: <b id="waitingPassengers">0</b></span>
+  <span>Boarded: <b id="boardedPassengers">0</b></span>
+  <span>Getting off: <b id="alightingPassengers">0</b></span>
+</div>
+<div id="roadMessage" class="road-message">Drive carefully.</div>
   <div class="drive-progress"><div id="driveProgress"></div></div>
   <div class="controls">
     <button onclick="steer(-1)">⬅️</button>

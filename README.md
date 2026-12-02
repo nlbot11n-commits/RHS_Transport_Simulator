@@ -1,15 +1,13 @@
-RHS Transport Simulator v1.8
+RHS Transport Simulator v1.9
 
-New:
-- Bangladesh route map screen
-- N2 route reference
-- Katchpur → Narsingdi → Bhairab progression
-- Journey checkpoint strip during driving
-- Terminal name in completion summary
-- Existing passenger, stops, traffic, fuel, damage and career systems remain
-
-Route reference: Bangladesh Roads and Highways Department (RHD) N2 corridor.
-Current RHD listing: Dhaka (Katchpur)-Bhairab-Jagadishpur-Shaistaganj-Sylhet-Tamabil-Jaflong, 286.516 km.
-The game uses simplified route geometry for now.
+New passenger gameplay:
+- Waiting passengers at required bus stops
+- Boarding and alighting counts
+- 40-seat capacity management
+- Overcrowding/full-bus warning
+- Passenger fare income
+- Passenger totals in journey summary
+- Stop-by-stop passenger service
+- Existing route map, N2 checkpoints, traffic, fuel, damage, career and RHS 25% system remain
 
 Upload all four files to GitHub Pages.

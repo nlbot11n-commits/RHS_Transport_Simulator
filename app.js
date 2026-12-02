@@ -60,12 +60,13 @@ function startDrive(id){
  if(!m)return;
  if(state.bus.fuel<=0){alert("Bus has no fuel. Refuel first.");return}
  if(state.bus.condition<=0){alert("Bus needs repair first.");return}
- drive={mission:m,distance:0,speed:0,lane:0,passengers:0,stopIndex:0,traffic:[
+ drive={mission:m,distance:0,speed:0,lane:0,passengers:0,waiting:0,boardedTotal:0,alighting:0,
+fareEarned:0,stopIndex:0,lastStopDistance:-1,stopTimer:0,stopServed:false,traffic:[
   {lane:0,y:-90,type:0},{lane:-1,y:-250,type:1},{lane:1,y:-430,type:2},{lane:0,y:-620,type:3}],
  collisionCooldown:0,finished:false,section:"Village Road",sectionIndex:0};
  showScreen("drive");updateDriveUI();
  if(timer)clearInterval(timer);timer=setInterval(gameTick,100);
- $("roadMessage").textContent="Start driving. Watch the road.";
+ $("roadMessage").textContent="Start driving. Watch the road."; updateDriveUI();
 }
 function accelerate(){if(!drive)return;drive.speed=Math.min(90,drive.speed+8);$("roadMessage").textContent="Accelerating..."}
 function brake(){if(!drive)return;drive.speed=Math.max(0,drive.speed-15);$("roadMessage").textContent="Braking."}
@@ -93,6 +94,28 @@ function sectionFor(distance,total){
  if(p<.88)return["Road Construction",3];
  return["Approaching Terminal",4];
 }
+function passengerStopEvent(){
+ if(!drive || !drive.mission.stops.length || drive.stopIndex>=drive.mission.stops.length)return;
+ if(drive.stopTimer>0)return;
+ const waiting=8+Math.floor(Math.random()*13);
+ drive.waiting=waiting;
+ drive.alighting=Math.min(drive.passengers,Math.floor(Math.random()*6));
+ drive.passengers-=drive.alighting;
+ const boarded=Math.min(drive.waiting,40-drive.passengers);
+ drive.passengers+=boarded;
+ drive.waiting=0;
+ drive.boardedTotal+=boarded;
+ const farePerPassenger=80+drive.sectionIndex*20;
+ const earned=boarded*farePerPassenger+drive.alighting*35;
+ drive.fareEarned+=earned;
+ drive.stopIndex++;
+ drive.stopTimer=2.5;
+ drive.stopServed=true;
+ $("roadMessage").textContent=`🚌 Stop ${drive.stopIndex} complete: +${boarded} boarded, ${drive.alighting} got off. Fare +৳${earned.toLocaleString()}`;
+}
+function passengerCapacityMessage(){
+ if(drive.passengers>=40)$("roadMessage").textContent="⚠️ Bus full! No more passengers can board.";
+}
 function gameTick(){
  if(!drive||drive.finished)return;
  const dt=.1;
@@ -113,10 +136,13 @@ function gameTick(){
  const trafficHit=drive.traffic.some(t=>t.lane===drive.lane&&t.y>350&&t.y<410);
  if(trafficHit&&drive.collisionCooldown<=0){state.bus.condition=Math.max(0,state.bus.condition-4);drive.speed=Math.max(0,drive.speed-25);drive.collisionCooldown=2;$("roadMessage").textContent="⚠️ Collision! Bus damaged."}
  // stop simulation: slow down at market/stop zones
- if(idx===1 && drive.speed<15 && drive.mission.stops.length && drive.stopIndex<drive.mission.stops.length){
-   drive.stopIndex++;drive.passengers=Math.min(40,drive.passengers+8+Math.floor(Math.random()*8));
-   $("roadMessage").textContent=`🚌 Stop completed. Passengers: ${drive.passengers}/40`;
- } else if(idx===1 && drive.speed>45){$("roadMessage").textContent="🚦 Busy market — slow down!"}
+ if(drive.stopTimer>0)drive.stopTimer=Math.max(0,drive.stopTimer-dt);
+ if(idx===1 && drive.speed<10 && drive.mission.stops.length && drive.stopIndex<drive.mission.stops.length){
+   passengerStopEvent();
+ } else if(idx===1 && drive.speed>45){
+   $("roadMessage").textContent="🚦 Busy market — slow down and stop for passengers!";
+ }
+ if(drive.passengers>=40)passengerCapacityMessage();
  if(Math.random()<.006&&drive.speed>35){$("roadMessage").textContent="🐄 Roadside animal nearby! Slow down."}
  if(state.bus.fuel<=0){finishDrive(false,"⛽ Fuel empty. Mission failed.");return}
  if(state.bus.condition<=0){finishDrive(false,"🔧 Bus condition reached 0%. Mission failed.");return}
@@ -138,6 +164,10 @@ function updateDriveUI(){
  $("fuel").textContent=Math.round(state.bus.fuel);
  $("condition").textContent=Math.round(state.bus.condition);
  $("passengers").textContent=drive.passengers;
+ $("waitingPassengers").textContent=drive.waiting;
+ $("boardedPassengers").textContent=drive.boardedTotal;
+ $("alightingPassengers").textContent=drive.alighting;
+ $("fareEarned").textContent=Math.round(drive.fareEarned).toLocaleString();
  $("driveProgress").style.width=Math.min(100,drive.distance/drive.mission.distance*100)+"%";
  updatePlayerLane();
  updateRouteStrip();
@@ -147,11 +177,11 @@ function finishDrive(success,message){
  drive.finished=true;if(timer){clearInterval(timer);timer=null}
  if(success){
    const m=drive.mission,rhs=Math.round(m.gross*RHS_SHARE_PERCENT/100);
-   const passengerBonus=drive.passengers*100;
+   const passengerBonus=Math.round(drive.fareEarned);
    const net=m.gross-m.fuelCost-m.toll-m.repair-rhs+passengerBonus;
    state.wallet+=net;state.xp+=m.xp;state.reputation+=m.rep;state.missionsCompleted++;state.level=levelFromXP(state.xp);
    $("roadMessage").textContent=message;
-   alert(`${message}\n\nGross: ৳${m.gross.toLocaleString()}\nPassenger bonus: +৳${passengerBonus.toLocaleString()}\nFuel: -৳${m.fuelCost.toLocaleString()}\nToll: -৳${m.toll.toLocaleString()}\nRepair: -৳${m.repair.toLocaleString()}\nRHS 25%: -৳${rhs.toLocaleString()}\n\nNet earned: ৳${net.toLocaleString()}\nPassengers served: ${drive.passengers}`);
+   alert(`${message}\n\nGross: ৳${m.gross.toLocaleString()}\nPassenger bonus: +৳${passengerBonus.toLocaleString()}\nFuel: -৳${m.fuelCost.toLocaleString()}\nToll: -৳${m.toll.toLocaleString()}\nRepair: -৳${m.repair.toLocaleString()}\nRHS 25%: -৳${rhs.toLocaleString()}\n\nNet earned: ৳${net.toLocaleString()}\nPassengers served: ${drive.boardedTotal}\nPassenger fares: ৳${Math.round(drive.fareEarned).toLocaleString()}`);
    drive=null;showScreen("missions");
  }else{
    alert(message);drive=null;showScreen("missions");
