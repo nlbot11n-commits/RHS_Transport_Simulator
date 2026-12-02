@@ -1,40 +1,189 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#073b2a"><title>RHS Transport Simulator</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RHS Transport Simulator</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="topbar"><div><h1>RHS Transport Simulator</h1><p>Bangladesh Transport Career</p></div><div class="wallet">৳<span id="wallet">0</span></div></header>
+<header class="topbar">
+  <div>
+    <strong>RHS TRANSPORT SIMULATOR</strong>
+    <small>Bangladesh Bus Career</small>
+  </div>
+  <div class="wallet">৳ <span id="wallet">0</span></div>
+</header>
+
 <main>
-<section id="home" class="screen active"><div class="hero"><h2>Start Your Transport Career</h2><p>Begin as a driver with a free borrowed RHS Travels bus.</p><button onclick="showScreen('missions')">START CAREER</button></div><div class="card"><h3>Driver Profile</h3><p>Level: <b id="level">1</b></p><p>XP: <b id="xp">0</b></p><p>Reputation: <b id="reputation">0</b></p><p>Missions Completed: <b id="missionsCompleted">0</b></p></div></section>
-<section id="rhs" class="screen"><h2>RHS Travels</h2><div class="card"><h3>Starting Employer</h3><p>You work for RHS Travels as a driver.</p><p>Bus: <b>RHS Starter Bus</b></p><p>Ownership: <b>RHS Travels</b></p><p>Your share: <b>75%</b> after mission costs.</p></div></section>
-<section id="garage" class="screen"><h2>Garage</h2><div class="card"><h3>🚌 RHS Starter Bus</h3><p>Status: <b>BORROWED</b></p><p>Ownership: <b>RHS Travels</b></p><p>Condition: <b id="condition">100</b>%</p><p>Fuel: <b id="fuel">100</b>%</p><p>Capacity: <b>40 passengers</b></p><div class="actions"><button onclick="repairBus()">🔧 REPAIR</button><button onclick="refuelBus()">⛽ REFUEL</button></div><p id="garageMessage" class="message"></p></div><div class="card locked"><h3>🚌 Bus Market</h3><p>Unlock at Level 3.</p></div></section>
-<section id="missions" class="screen"><div class="section-head"><h2>Mission Board</h2><span id="missionCount"></span></div><p class="hint">Stop at the marked bus stops, board passengers, then continue to the destination.</p><div id="missionList"></div><div id="missionResult" class="result hidden"></div></section>
-<section id="career" class="screen"><h2>Career</h2><div class="card"><h3>Driver → Bus Operator → Company Owner</h3><p>Complete missions, earn XP and reputation, and unlock your own transport company.</p><p>Level 1: Starter Driver</p><p>Level 2: More missions</p><p>Level 3: Bus Market</p><p>Higher levels: Direct and Reserved growth</p></div></section>
+<section id="home" class="screen active">
+  <div class="hero">
+    <div class="bus-big">🚌</div>
+    <h1>RHS Transport Simulator</h1>
+    <p>Drive. Serve passengers. Build your transport career.</p>
+  </div>
+  <div class="menu-grid">
+    <button onclick="showScreen('missions')">▶ START CAREER</button>
+    <button onclick="showScreen('rhs')">🏢 RHS TRAVELS</button>
+    <button onclick="showScreen('garage')">🚌 GARAGE</button>
+    <button onclick="showScreen('missions')">📋 MISSION BOARD</button>
+    <button onclick="showScreen('map')">🗺️ ROUTE MAP</button>
+    <button onclick="showScreen('career')">⭐ CAREER</button>
+  </div>
+</section>
 
-<section id="drive" class="screen"><div class="drive-panel">
-<div class="drive-top"><button class="small-button" onclick="endDrive()">✕ EXIT</button><div><h2 id="driveTitle">Driving</h2><p id="driveRoute">Route</p></div></div>
-<div class="drive-hud"><div><span>Speed</span><b><span id="driveSpeed">0</span> km/h</b></div><div><span>Distance</span><b><span id="driveDistance">0.0</span> km</b></div><div><span>Fuel</span><b><span id="driveFuel">100</span>%</b></div><div><span>Condition</span><b><span id="driveCondition">100</span>%</b></div></div>
-<div class="passenger-bar"><div>Passengers <b><span id="passengers">0</span>/40</b></div><div>Income <b>৳<span id="passengerIncome">0</span></b></div></div>
-<div class="checkpoint"><b>Route:</b> <span id="checkpointText">Starting terminal</span><span id="checkpointProgress">0/0</span></div>
+<section id="rhs" class="screen">
+  <h2>🏢 RHS Travels</h2>
+  <div class="card">
+    <h3>Starting Employer</h3>
+    <p>You are working for RHS Travels.</p>
+    <p>Starter bus: <b>FREE TO BORROW</b></p>
+    <p>Company share: <b>25%</b> of mission gross income.</p>
+  </div>
+</section>
 
-<div class="road-game" id="roadGame"><div class="sky"><div class="sun">☀️</div><div class="cloud cloud1">☁️</div><div class="cloud cloud2">☁️</div></div>
-<div class="land left-land"></div><div class="land right-land"></div><div class="section-label" id="sectionLabel">VILLAGE ROAD</div>
-<div class="traffic-light" id="trafficLight"><span class="red"></span><span class="yellow"></span><span class="green"></span></div><div class="stop-sign" id="stopSign">🛑</div><div class="construction" id="construction">🚧</div><div class="animal" id="animal">🐄</div>
-<div class="bus-stop" id="busStop">🚌<small>STOP</small></div>
-<div class="terminal" id="terminal">🏢<small>TERMINAL</small></div>
-<div class="scenery scenery-left"><div class="tree tree-a">🌴</div><div class="house house-a">🏠</div><div class="shop shop-a">🏪</div></div>
-<div class="scenery scenery-right"><div class="tree tree-b">🌴</div><div class="house house-b">🏠</div><div class="shop shop-b">🏪</div></div>
-<div class="road"><div class="road-line line-a"></div><div class="road-line line-b"></div><div class="road-line line-c"></div><div class="road-line line-d"></div>
-<div class="traffic traffic1" id="traffic1">🚗</div><div class="traffic traffic2" id="traffic2">🛺</div><div class="traffic traffic3" id="traffic3">🏍️</div><div class="traffic traffic4" id="traffic4">🚚</div>
-<div class="player-bus" id="playerBus">🚌</div><div class="destination-sign" id="destinationSign">🏁</div></div></div>
-<div id="roadMessage" class="road-message">Press ACCELERATE to start driving.</div>
-<div class="drive-stats"><div>Mission: <b id="driveMissionName">—</b></div><div>Progress: <b><span id="driveProgress">0</span>%</b></div></div>
-<div class="drive-controls"><button class="steer-button" onclick="steer(-1)">⬅️ LEFT</button><button class="brake-button" onclick="brake()">🛑 BRAKE</button><button class="accelerate-button" onclick="accelerate()">⚡ ACCELERATE</button><button class="steer-button" onclick="steer(1)">RIGHT ➡️</button></div>
-<p class="help">Stop at bus stops • board passengers • reach terminal • earn passenger income.</p>
-</div></section>
+<section id="garage" class="screen">
+  <h2>🚌 Garage</h2>
+  <div class="bus-card">
+    <div class="bus-icon">🚌</div>
+    <div>
+      <h3 id="busName">RHS Starter Bus</h3>
+      <p>Status: <b>BORROWED</b></p>
+      <p>Owner: RHS Travels</p>
+      <p>Capacity: <b>40</b></p>
+      <p>Fuel: <b><span id="garageFuel">100</span>%</b></p>
+      <p>Condition: <b><span id="garageCondition">100</span>%</b></p>
+    </div>
+  </div>
+  <div class="bus-actions">
+    <button onclick="repairBus()">🔧 REPAIR</button>
+    <button onclick="refuelBus()">⛽ REFUEL</button>
+  </div>
+  <p id="garageMessage" class="message"></p>
+  <div class="locked">🔒 BUS MARKET — Unlock later</div>
+  <div class="locked">🔒 BUS UPGRADES — Unlock later</div>
+</section>
+
+<section id="map" class="screen">
+  <h2>🗺️ Bangladesh Route Map</h2>
+  <div class="map-card">
+    <div class="map-route">
+      <div class="map-node start">🏢<span>Katchpur</span><small>Dhaka</small></div>
+      <div class="map-line"></div>
+      <div class="map-node">📍<span>Narsingdi</span><small>Checkpoint</small></div>
+      <div class="map-line"></div>
+      <div class="map-node">📍<span>Bhairab</span><small>Checkpoint</small></div>
+      <div class="map-line"></div>
+      <div class="map-node">🏁<span>Sylhet</span><small>Future route</small></div>
+    </div>
+    <p class="map-note">N2 route reference: Katchpur → Bhairab → Jagadishpur → Shaistaganj → Sylhet → Tamabil → Jaflong.</p>
+  </div>
+  <div class="card">
+    <h3>📍 Current Route</h3>
+    <p><b>N2 National Highway</b></p>
+    <p>Katchpur → Narsingdi → Bhairab</p>
+    <p class="muted">The game currently uses simplified checkpoints; detailed road geometry will be added later.</p>
+  </div>
+</section>
+
+<section id="missions" class="screen">
+  <h2>📋 Mission Board</h2>
+  <div class="mission-summary">
+    <span>Completed: <b id="missionCount">0</b></span>
+    <span>Available: <b id="missionAvailable">0</b></span>
+  </div>
+  <div id="missionList"></div>
+  <div id="missionResult" class="result hidden"></div>
+</section>
+
+<section id="career" class="screen">
+  <h2>⭐ Career</h2>
+  <div class="profile-card">
+    <div class="level-circle" id="level">1</div>
+    <div>
+      <h3>Driver Career</h3>
+      <p>Level <b id="careerLevel">1</b></p>
+      <p>XP <b id="xp">0</b></p>
+      <p>Reputation <b id="rep">0</b></p>
+      <p>Missions <b id="careerMissions">0</b></p>
+    </div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress"><div id="xpBar"></div></div>
+    <small id="nextLevelText">100 XP to Level 2</small>
+  </div>
+</section>
+
+<section id="drive" class="screen drive-screen">
+  <div class="drive-top">
+    <button class="exit" onclick="exitDrive()">✕ EXIT</button>
+    <div>
+      <b id="driveMission">Mission</b>
+      <small id="driveRoute">Route</small>
+    </div>
+  </div>
+
+  <div class="hud">
+    <span>🚀 <b id="speed">0</b> km/h</span>
+    <span>📍 <b id="distance">0</b> km</span>
+    <span>⛽ <b id="fuel">100</b>%</span>
+    <span>🔧 <b id="condition">100</b>%</span>
+    <span>👥 <b id="passengers">0</b>/40</span>
+  </div>
+
+  <div class="route-panel">
+    <div><b id="sectionName">Village Road</b></div>
+    <div id="checkpointText">Next: Bus Stop</div>
+  </div>
+  <div class="journey-strip">
+    <span id="routePrev">Katchpur</span><b>→</b>
+    <strong id="routeCurrent">Narsingdi</strong><b>→</b>
+    <span id="routeNext">Bhairab</span>
+  </div>
+
+  <div id="roadGame" class="road-game">
+    <div class="sky"><div class="sun">☀️</div><div class="cloud c1">☁️</div><div class="cloud c2">☁️</div></div>
+    <div class="land left-land"></div><div class="land right-land"></div>
+    <div class="road">
+      <div class="lane-line l1"></div><div class="lane-line l2"></div>
+      <div class="road-edge left-edge"></div><div class="road-edge right-edge"></div>
+      <div id="scenery1" class="scenery s1">🌴</div>
+      <div id="scenery2" class="scenery s2">🏠</div>
+      <div id="scenery3" class="scenery s3">🌾</div>
+      <div id="scenery4" class="scenery s4">🏪</div>
+      <div id="traffic1" class="traffic">🚗</div>
+      <div id="traffic2" class="traffic">🛺</div>
+      <div id="traffic3" class="traffic">🏍️</div>
+      <div id="traffic4" class="traffic">🚚</div>
+      <div id="roadsideAnimal" class="animal hidden">🐄</div>
+      <div id="signal" class="signal hidden">🚦</div>
+      <div id="stopSign" class="stop-sign hidden">🛑</div>
+      <div id="checkpoint" class="checkpoint">🚌</div>
+      <div id="destination" class="destination">🏁</div>
+      <div id="playerBus" class="player-bus">🚌</div>
+    </div>
+  </div>
+
+  <div id="roadMessage" class="road-message">Drive carefully.</div>
+  <div class="drive-progress"><div id="driveProgress"></div></div>
+  <div class="controls">
+    <button onclick="steer(-1)">⬅️</button>
+    <button onclick="brake()">🛑<small>BRAKE</small></button>
+    <button class="accelerate" onclick="accelerate()">⚡<small>ACCELERATE</small></button>
+    <button onclick="steer(1)">➡️</button>
+  </div>
+  <p class="help">Stay in your lane. Slow down near stops, signals and animals.</p>
+</section>
 </main>
-<nav class="bottom-nav"><button onclick="showScreen('home')">🏠<span>Home</span></button><button onclick="showScreen('rhs')">🏢<span>RHS</span></button><button onclick="showScreen('garage')">🚌<span>Garage</span></button><button onclick="showScreen('missions')">📋<span>Missions</span></button><button onclick="showScreen('career')">⭐<span>Career</span></button></nav>
-<script src="app.js"></script></body></html>
+
+<nav class="bottom-nav">
+  <button onclick="showScreen('home')">🏠<small>Home</small></button>
+  <button onclick="showScreen('missions')">📋<small>Missions</small></button>
+  <button onclick="showScreen('map')">🗺️<small>Map</small></button>
+  <button onclick="showScreen('garage')">🚌<small>Garage</small></button>
+  <button onclick="showScreen('career')">⭐<small>Career</small></button>
+</nav>
+
+<script src="app.js"></script>
+</body>
+</html>
