@@ -1,18 +1,16 @@
-# RHS Transport Simulator v1.1
+# RHS Transport Simulator v1.3
 
-Phone-first web prototype for a Bangladesh transport simulator.
+Phone-first web prototype.
 
-## v1.1
-- Playable driving screen
-- Accelerate, brake and steering controls
-- Speed and route progress
-- Fuel and bus condition during driving
-- Simple traffic and collision system
-- Mission completion
-- Wallet, XP and reputation
-- Existing garage, bus market and mission systems
+v1.3 improves the driving screen with:
+- smoother speed changes
+- better steering lanes
+- multiple traffic vehicles
+- collision damage
+- moving road and scenery
+- destination finish indicator
+- fuel and condition HUD
+- mission progress
+- reward only after reaching destination
 
-## Run
-Open `index.html` in a browser or deploy the project with GitHub Pages.
-
-This is a prototype. It does not yet represent real-world Bangladesh legal fees or exact road simulation.
+Files: index.html, style.css, app.js, README.md
