@@ -1,30 +1,49 @@
-/* =====================================================
-   RHS TRANSPORT SIMULATOR
-   v0.7
-   ===================================================== */
-
 * {
   box-sizing: border-box;
 }
 
-body {
-  margin: 0;
-  padding: 0 0 80px 0;
-  font-family: Arial, sans-serif;
-  background: #071f1c;
-  color: #ffffff;
+:root {
+  --bg: #071f1c;
+  --panel: #0d302c;
+  --panel2: #103b35;
+  --line: #18544c;
+  --gold: #d4af37;
+  --text: #ffffff;
+  --muted: #c9d8d5;
+  --green: #4caf50;
+  --red: #d9534f;
 }
 
+body {
+  margin: 0;
+  padding: 0 0 80px;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
 
-/* =====================================================
-   HEADER
-   ===================================================== */
+button {
+  width: 100%;
+  border: 0;
+  border-radius: 10px;
+  padding: 13px;
+  margin: 7px 0;
+  font-size: 15px;
+  font-weight: bold;
+  background: var(--gold);
+  color: var(--bg);
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(.98);
+}
 
 .top-header {
   background: #0b3b35;
   padding: 18px 15px;
   text-align: center;
-  border-bottom: 2px solid #d4af37;
+  border-bottom: 2px solid var(--gold);
 }
 
 .top-header h1 {
@@ -34,14 +53,9 @@ body {
 
 .top-header p {
   margin: 6px 0 0;
-  color: #c9d8d5;
+  color: var(--muted);
   font-size: 14px;
 }
-
-
-/* =====================================================
-   SCREENS
-   ===================================================== */
 
 .screen {
   display: none;
@@ -52,82 +66,66 @@ body {
   display: block;
 }
 
-
-/* =====================================================
-   HERO
-   ===================================================== */
+.hero,
+.profile-card,
+.company-card,
+.career-card,
+.bus-card,
+.market-card,
+.mission-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 18px;
+}
 
 .hero {
-  background: #0d302c;
-  border-radius: 15px;
-  padding: 25px 18px;
-  margin-top: 15px;
+  max-width: 650px;
+  margin: 15px auto;
   text-align: center;
-  border: 1px solid #18544c;
 }
 
 .hero h2 {
-  margin-top: 0;
+  margin-top: 8px;
 }
 
-.hero p {
-  color: #c9d8d5;
+.hero p,
+.panel > p,
+.market-card p,
+.bus-card p,
+.mission-card p {
+  color: var(--muted);
   line-height: 1.5;
 }
 
-
-/* =====================================================
-   PANELS
-   ===================================================== */
+.hero-badge {
+  display: inline-block;
+  background: var(--panel2);
+  border: 1px solid var(--gold);
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+}
 
 .panel {
   max-width: 650px;
   margin: 15px auto;
 }
 
-.panel h2 {
-  margin-top: 5px;
-  color: #d4af37;
+.panel h2,
+.market-card h3,
+.bus-card h3,
+.company-card h3,
+.career-path h3 {
+  color: var(--gold);
 }
-
-.panel > p {
-  color: #c9d8d5;
-}
-
-
-/* =====================================================
-   BUTTONS
-   ===================================================== */
-
-button {
-  width: 100%;
-  border: none;
-  border-radius: 10px;
-  padding: 13px;
-  margin: 7px 0;
-  font-size: 15px;
-  font-weight: bold;
-  background: #d4af37;
-  color: #071f1c;
-  cursor: pointer;
-}
-
-button:active {
-  transform: scale(0.98);
-}
-
-
-/* =====================================================
-   PROFILE
-   ===================================================== */
 
 .profile-card,
 .company-card,
-.career-card {
-  background: #0d302c;
-  border: 1px solid #18544c;
-  border-radius: 14px;
-  padding: 18px;
+.career-card,
+.bus-card,
+.market-card,
+.mission-card {
   margin-top: 15px;
 }
 
@@ -137,51 +135,26 @@ button:active {
   margin: 10px 0;
 }
 
-
-/* =====================================================
-   GARAGE
-   ===================================================== */
-
-.bus-card {
-  background: #0d302c;
-  border: 1px solid #18544c;
-  border-radius: 15px;
-  padding: 18px;
-  margin: 15px 0;
-}
-
-.bus-card h3 {
-  margin-top: 0;
-  color: #d4af37;
-}
-
-.bus-status {
+.bus-status,
+.mission-tag {
   display: inline-block;
   padding: 6px 10px;
   border-radius: 20px;
   background: #164d43;
-  color: #ffffff;
   font-size: 12px;
   font-weight: bold;
-  margin-bottom: 10px;
+  margin: 2px;
 }
 
-.bus-info {
-  border-top: 1px solid #18544c;
+.bus-info,
+.mission-data {
+  border-top: 1px solid var(--line);
   margin-top: 12px;
   padding-top: 10px;
 }
 
-.bus-info p {
-  margin: 8px 0;
-}
-
 .bus-actions {
   margin-top: 15px;
-}
-
-.bus-actions button {
-  margin-top: 5px;
 }
 
 .repair-button {
@@ -189,89 +162,31 @@ button:active {
 }
 
 .refuel-button {
-  background: #4caf50;
-  color: #ffffff;
-}
-
-
-/* =====================================================
-   BUS MARKET
-   ===================================================== */
-
-.market-card {
-  background: #0d302c;
-  border: 1px solid #18544c;
-  border-radius: 15px;
-  padding: 18px;
-  margin: 15px 0;
-}
-
-.market-card h3 {
-  margin-top: 0;
-  color: #d4af37;
-}
-
-.market-card p {
-  color: #c9d8d5;
-  margin: 8px 0;
+  background: var(--green);
+  color: #fff;
 }
 
 .market-price {
   font-size: 20px;
   font-weight: bold;
-  color: #ffffff;
+  color: #fff;
   margin: 14px 0;
 }
 
 .buy-button {
-  background: #d4af37;
-  color: #071f1c;
+  background: var(--gold);
 }
 
-.market-locked {
-  opacity: 0.65;
+.market-locked,
+.locked {
+  opacity: .55;
 }
 
-.market-locked button {
-  background: #555555;
-  color: #cccccc;
+.market-locked button,
+.locked button {
+  background: #555;
+  color: #ccc;
   cursor: not-allowed;
-}
-
-
-/* =====================================================
-   MISSION CARDS
-   ===================================================== */
-
-.mission-card {
-  background: #0d302c;
-  border: 1px solid #18544c;
-  border-radius: 15px;
-  padding: 18px;
-  margin: 15px 0;
-}
-
-.mission-card h3 {
-  margin-top: 0;
-  color: #d4af37;
-}
-
-.mission-card p {
-  margin: 8px 0;
-}
-
-.mission-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 12px 0;
-}
-
-.mission-tag {
-  background: #164d43;
-  padding: 6px 9px;
-  border-radius: 8px;
-  font-size: 12px;
 }
 
 .route {
@@ -280,71 +195,20 @@ button:active {
   margin: 12px 0;
 }
 
-.mission-data {
-  border-top: 1px solid #18544c;
-  padding-top: 10px;
-  margin-top: 10px;
+.mission-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 12px 0;
 }
 
 .mission-data p {
-  color: #c9d8d5;
+  margin: 7px 0;
 }
-
-
-/* =====================================================
-   LOCKED CONTENT
-   ===================================================== */
-
-.locked {
-  opacity: 0.55;
-}
-
-.locked button {
-  background: #555555;
-  color: #cccccc;
-  cursor: not-allowed;
-}
-
-
-/* =====================================================
-   CAREER
-   ===================================================== */
-
-.career-path {
-  margin-top: 20px;
-}
-
-.career-path h3 {
-  color: #d4af37;
-}
-
-.career-step {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  background: #0d302c;
-  border: 1px solid #18544c;
-  border-radius: 10px;
-  padding: 13px;
-  margin: 8px 0;
-}
-
-.career-step span {
-  color: #c9d8d5;
-}
-
-.career-step.active {
-  border-color: #d4af37;
-}
-
-
-/* =====================================================
-   RESULT / MESSAGE
-   ===================================================== */
 
 .result {
-  background: #0d302c;
-  border: 1px solid #d4af37;
+  background: var(--panel);
+  border: 1px solid var(--gold);
   border-radius: 12px;
   padding: 15px;
   margin-top: 15px;
@@ -352,17 +216,39 @@ button:active {
 }
 
 .result.success {
-  border-color: #4caf50;
+  border-color: var(--green);
+}
+
+.result.error {
+  border-color: var(--red);
 }
 
 .hidden {
-  display: none;
+  display: none !important;
 }
 
+.career-path {
+  margin-top: 20px;
+}
 
-/* =====================================================
-   BOTTOM NAVIGATION
-   ===================================================== */
+.career-step {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 13px;
+  margin: 8px 0;
+}
+
+.career-step span {
+  color: var(--muted);
+}
+
+.career-step.active {
+  border-color: var(--gold);
+}
 
 .bottom-nav {
   position: fixed;
@@ -371,7 +257,7 @@ button:active {
   bottom: 0;
   height: 68px;
   background: #0b3b35;
-  border-top: 1px solid #18544c;
+  border-top: 1px solid var(--line);
   display: flex;
   z-index: 1000;
 }
@@ -382,7 +268,7 @@ button:active {
   padding: 7px 3px;
   border-radius: 0;
   background: transparent;
-  color: #ffffff;
+  color: #fff;
   font-size: 18px;
 }
 
@@ -390,32 +276,18 @@ button:active {
   display: block;
   font-size: 10px;
   margin-top: 3px;
-  color: #c9d8d5;
+  color: var(--muted);
 }
 
-
-/* =====================================================
-   MOBILE
-   ===================================================== */
-
 @media (max-width: 480px) {
-
   .top-header h1 {
     font-size: 19px;
   }
 
-  .panel {
-    width: 100%;
-  }
-
-  .hero {
-    padding: 22px 14px;
-  }
-
+  .hero,
   .market-card,
   .bus-card,
   .mission-card {
     padding: 15px;
   }
-
 }

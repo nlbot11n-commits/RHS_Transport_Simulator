@@ -1,51 +1,61 @@
-# RHS Transport Simulator v0.2
+# RHS Transport Simulator v1.0
 
-Phone-first prototype.
+A phone-friendly browser prototype for a Bangladesh transport career simulator.
 
-## Current systems
+## Current features
 
-- Main menu
+- RHS Travels starting employer
+- Free borrowed starter bus
 - Driver profile
-- RHS Travels company page
-- Borrowed starter bus
-- Garage
-- Mission board
-- Dhaka → Narsingdi first mission
-- Gross reward
-- Fuel expense
-- Toll expense
-- Repair expense
-- 25% RHS Travels share
-- Player net earnings
+- Wallet
 - XP and reputation
-- LocalStorage save for wallet/progression
+- Career levels
+- Local / Direct / Reserved missions
+- 25% RHS commission
+- Fuel, toll and repair mission costs
+- Bus condition and fuel
+- Garage
+- Repair and refuel
+- Bus Market
+- Locked buses and progression
+- LocalStorage save system
 - Mobile-friendly UI
 
-## Career rule
+## Start
 
-The player begins with:
-- ৳0
-- no owned bus
-- no owned company
+Open `index.html` in a browser.
 
-RHS Travels provides a bus to borrow for free.
+## GitHub Pages
 
-The player completes RHS missions and pays:
-- fuel
-- tolls
-- repairs
-- 25% of gross reward to RHS Travels
+Upload these files to the repository root:
 
-The remaining amount is added to the player's wallet.
+- index.html
+- style.css
+- app.js
+- README.md
 
-## Next planned systems
+Then enable GitHub Pages from the repository settings.
 
-- Better mission selection
-- Local / Direct / Reserved modes
-- Bus condition and fuel meters
-- Driver Market
-- Bus Market
-- Company registration
-- More routes
-- Driving prototype
-- Bangladesh environment
+## Important
+
+This is a prototype. Bus prices, mission rewards, costs and progression are fictional game-balance values and are not official Bangladesh transport prices or fees.
+
+## Future versions
+
+Planned later systems include:
+
+- Real driving controls
+- Bangladesh road map
+- Bus stops and passenger pickup
+- Traffic AI
+- Physical toll plazas
+- Better fuel economy simulation
+- Damage and repair gameplay
+- More buses
+- Drivers as purchasable assets
+- Company ownership
+- Taxes and registration as game systems
+- Weather and day/night
+- Terminals and depots
+- More vehicle types
+- Android/Play Store build

@@ -1,548 +1,117 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
   <meta charset="UTF-8">
-
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
-
-  <meta
-    name="theme-color"
-    content="#0b3b35"
-  >
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b3b35">
+  <meta name="description" content="RHS Transport Simulator - Bangladesh Transport Career">
   <title>RHS Transport Simulator</title>
-
-  <link
-    rel="stylesheet"
-    href="style.css"
-  >
-
+  <link rel="stylesheet" href="style.css">
 </head>
-
-
 <body>
 
-
-<!-- ================================================= -->
-<!-- HEADER -->
-<!-- ================================================= -->
-
 <header class="top-header">
-
   <h1>RHS Transport Simulator</h1>
-
   <p>Bangladesh Transport Career</p>
-
 </header>
 
-
-
-<!-- ================================================= -->
-<!-- HOME -->
-<!-- ================================================= -->
-
-<main
-  id="home"
-  class="screen active"
->
-
+<main id="home" class="screen active">
   <section class="hero">
-
+    <div class="hero-badge">🇧🇩 v1.0</div>
     <h2>Welcome, Driver!</h2>
-
-    <p>
-      Start your transport career with RHS Travels.
-    </p>
-
-
-    <button
-      onclick="showScreen('career')"
-    >
-      START CAREER
-    </button>
-
-
-    <button
-      onclick="showScreen('rhs')"
-    >
-      RHS TRAVELS
-    </button>
-
-
-    <button
-      onclick="showScreen('garage')"
-    >
-      GARAGE
-    </button>
-
-
-    <button
-      onclick="showScreen('market')"
-    >
-      BUS MARKET
-    </button>
-
-
-    <button
-      onclick="showScreen('missions')"
-    >
-      MISSION BOARD
-    </button>
-
-
-    <button
-      onclick="showScreen('profile')"
-    >
-      PROFILE
-    </button>
-
+    <p>Start with RHS Travels, complete transport missions, earn money and build your career.</p>
+    <button onclick="showScreen('career')">START CAREER</button>
+    <button onclick="showScreen('rhs')">RHS TRAVELS</button>
+    <button onclick="showScreen('garage')">GARAGE</button>
+    <button onclick="showScreen('market')">BUS MARKET</button>
+    <button onclick="showScreen('missions')">MISSION BOARD</button>
+    <button onclick="showScreen('profile')">PROFILE</button>
   </section>
-
 </main>
 
-
-
-<!-- ================================================= -->
-<!-- PROFILE -->
-<!-- ================================================= -->
-
-<main
-  id="profile"
-  class="screen"
->
-
+<main id="profile" class="screen">
   <section class="panel">
-
-    <h2>
-      Driver Profile
-    </h2>
-
-
+    <h2>Driver Profile</h2>
     <div class="profile-card">
-
-      <p>
-        <strong>Level:</strong>
-        <span id="levelProfile">
-          1
-        </span>
-      </p>
-
-
-      <p>
-        <strong>Wallet:</strong>
-        <span id="walletProfile">
-          ৳0
-        </span>
-      </p>
-
-
-      <p>
-        <strong>XP:</strong>
-        <span id="xpProfile">
-          0
-        </span>
-      </p>
-
-
-      <p>
-        <strong>Reputation:</strong>
-        <span id="repProfile">
-          0
-        </span>
-      </p>
-
-
-      <p>
-        <strong>Missions Completed:</strong>
-        <span id="missionsProfile">
-          0
-        </span>
-      </p>
-
+      <p><strong>Level:</strong> <span id="levelProfile">1</span></p>
+      <p><strong>Wallet:</strong> <span id="walletProfile">৳0</span></p>
+      <p><strong>XP:</strong> <span id="xpProfile">0</span></p>
+      <p><strong>Reputation:</strong> <span id="repProfile">0</span></p>
+      <p><strong>Missions Completed:</strong> <span id="missionsProfile">0</span></p>
     </div>
-
   </section>
-
 </main>
 
-
-
-<!-- ================================================= -->
-<!-- RHS TRAVELS -->
-<!-- ================================================= -->
-
-<main
-  id="rhs"
-  class="screen"
->
-
+<main id="rhs" class="screen">
   <section class="panel">
-
-    <h2>
-      RHS Travels
-    </h2>
-
-
-    <p>
-      Your starting employer.
-    </p>
-
-
+    <h2>RHS Travels</h2>
+    <p>Your starting employer.</p>
     <div class="company-card">
-
-      <h3>
-        RHS Travels
-      </h3>
-
-
-      <p>
-        Complete missions for RHS Travels
-        and build your career.
-      </p>
-
-
-      <p>
-        <strong>RHS Share:</strong>
-        25%
-      </p>
-
-
-      <p>
-        <strong>Starter Bus:</strong>
-        FREE BORROWED
-      </p>
-
-
-      <p>
-        <strong>Ownership:</strong>
-        RHS Travels
-      </p>
-
+      <h3>RHS Travels</h3>
+      <p>Complete missions for RHS Travels and build your career.</p>
+      <p><strong>RHS Share:</strong> 25%</p>
+      <p><strong>Starter Bus:</strong> FREE BORROWED</p>
+      <p><strong>Ownership:</strong> RHS Travels</p>
     </div>
-
   </section>
-
 </main>
 
-
-
-<!-- ================================================= -->
-<!-- GARAGE -->
-<!-- ================================================= -->
-
-<main
-  id="garage"
-  class="screen"
->
-
+<main id="garage" class="screen">
   <section class="panel">
-
-    <h2>
-      My Garage
-    </h2>
-
-
+    <h2>My Garage</h2>
     <div id="garageBusList"></div>
-
-
-    <div
-      id="garageMessage"
-      class="result hidden"
-    ></div>
-
+    <div id="garageMessage" class="result hidden"></div>
   </section>
-
 </main>
 
-
-
-<!-- ================================================= -->
-<!-- BUS MARKET -->
-<!-- ================================================= -->
-
-<main
-  id="market"
-  class="screen"
->
-
+<main id="market" class="screen">
   <section class="panel">
-
-    <h2>
-      Bus Market
-    </h2>
-
-
-    <p>
-      Purchase your own buses as your career grows.
-    </p>
-
-
-    <div
-      id="busMarketList"
-    ></div>
-
-
-    <div
-      id="marketMessage"
-      class="result hidden"
-    ></div>
-
+    <h2>Bus Market</h2>
+    <p>Purchase your own buses as your career grows.</p>
+    <div id="busMarketList"></div>
+    <div id="marketMessage" class="result hidden"></div>
   </section>
-
 </main>
 
-
-
-<!-- ================================================= -->
-<!-- MISSIONS -->
-<!-- ================================================= -->
-
-<main
-  id="missions"
-  class="screen"
->
-
+<main id="missions" class="screen">
   <section class="panel">
-
-    <h2>
-      Mission Board
-    </h2>
-
-
-    <p>
-      Available missions:
-      <strong id="missionCount">
-        0
-      </strong>
-    </p>
-
-
-    <div
-      id="missionList"
-    ></div>
-
-
-    <div
-      id="missionResult"
-      class="result hidden"
-    ></div>
-
+    <h2>Mission Board</h2>
+    <p>Available missions: <strong id="missionCount">0</strong></p>
+    <div id="missionList"></div>
+    <div id="missionResult" class="result hidden"></div>
   </section>
-
 </main>
 
-
-
-<!-- ================================================= -->
-<!-- CAREER -->
-<!-- ================================================= -->
-
-<main
-  id="career"
-  class="screen"
->
-
+<main id="career" class="screen">
   <section class="panel">
-
-    <h2>
-      Career
-    </h2>
-
-
+    <h2>Career</h2>
     <div class="career-card">
-
-      <p>
-        <strong>Career Level:</strong>
-        <span id="careerLevel">
-          1
-        </span>
-      </p>
-
-
-      <p>
-        <strong>XP:</strong>
-        <span id="careerXP">
-          0
-        </span>
-      </p>
-
-
-      <p>
-        <strong>Reputation:</strong>
-        <span id="careerRep">
-          0
-        </span>
-      </p>
-
-
-      <p>
-        <strong>Missions Completed:</strong>
-        <span id="careerMissions">
-          0
-        </span>
-      </p>
-
+      <p><strong>Career Level:</strong> <span id="careerLevel">1</span></p>
+      <p><strong>XP:</strong> <span id="careerXP">0</span></p>
+      <p><strong>Reputation:</strong> <span id="careerRep">0</span></p>
+      <p><strong>Missions Completed:</strong> <span id="careerMissions">0</span></p>
     </div>
-
 
     <div class="career-path">
-
-      <h3>
-        Career Path
-      </h3>
-
-
-      <div class="career-step active">
-
-        <strong>
-          Level 1
-        </strong>
-
-        <span>
-          RHS Driver
-        </span>
-
-      </div>
-
-
-      <div class="career-step">
-
-        <strong>
-          Level 2
-        </strong>
-
-        <span>
-          Experienced Driver
-        </span>
-
-      </div>
-
-
-      <div class="career-step">
-
-        <strong>
-          Level 3
-        </strong>
-
-        <span>
-          Senior Driver
-        </span>
-
-      </div>
-
-
-      <div class="career-step">
-
-        <strong>
-          Level 4
-        </strong>
-
-        <span>
-          Reserved / Tour Driver
-        </span>
-
-      </div>
-
-
-      <div class="career-step">
-
-        <strong>
-          Future
-        </strong>
-
-        <span>
-          Bus Operator
-        </span>
-
-      </div>
-
-
-      <div class="career-step">
-
-        <strong>
-          Future
-        </strong>
-
-        <span>
-          Company Owner
-        </span>
-
-      </div>
-
+      <h3>Career Path</h3>
+      <div class="career-step active"><strong>Level 1</strong><span>RHS Driver</span></div>
+      <div class="career-step"><strong>Level 2</strong><span>Experienced Driver</span></div>
+      <div class="career-step"><strong>Level 3</strong><span>Senior Driver</span></div>
+      <div class="career-step"><strong>Level 4</strong><span>Reserved / Tour Driver</span></div>
+      <div class="career-step"><strong>Future</strong><span>Bus Operator</span></div>
+      <div class="career-step"><strong>Future</strong><span>Company Owner</span></div>
     </div>
-
   </section>
-
 </main>
 
-
-
-<!-- ================================================= -->
-<!-- BOTTOM NAVIGATION -->
-<!-- ================================================= -->
-
 <nav class="bottom-nav">
-
-  <button
-    onclick="showScreen('home')"
-  >
-    🏠
-    <span>
-      Home
-    </span>
-  </button>
-
-
-  <button
-    onclick="showScreen('profile')"
-  >
-    👤
-    <span>
-      Profile
-    </span>
-  </button>
-
-
-  <button
-    onclick="showScreen('garage')"
-  >
-    🚌
-    <span>
-      Garage
-    </span>
-  </button>
-
-
-  <button
-    onclick="showScreen('market')"
-  >
-    🏪
-    <span>
-      Market
-    </span>
-  </button>
-
-
-  <button
-    onclick="showScreen('missions')"
-  >
-    📋
-    <span>
-      Missions
-    </span>
-  </button>
-
+  <button onclick="showScreen('home')">🏠<span>Home</span></button>
+  <button onclick="showScreen('profile')">👤<span>Profile</span></button>
+  <button onclick="showScreen('garage')">🚌<span>Garage</span></button>
+  <button onclick="showScreen('market')">🏪<span>Market</span></button>
+  <button onclick="showScreen('missions')">📋<span>Missions</span></button>
 </nav>
 
-
-
 <script src="app.js"></script>
-
 </body>
-
 </html>

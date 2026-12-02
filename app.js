@@ -1,1149 +1,597 @@
-/* =====================================================
-   RHS TRANSPORT SIMULATOR
-   v0.6
-   ===================================================== */
-
-const STORAGE_KEY = "rhs_transport_simulator_v06";
+const STORAGE_KEY = "rhs_transport_simulator_v10";
 
 const RHS_SHARE_PERCENT = 25;
 
-
-/* =====================================================
-   PLAYER STATE
-   ===================================================== */
-
-let state =
-  JSON.parse(
-    localStorage.getItem(STORAGE_KEY)
-  ) || {
-
-    wallet: 0,
-
-    xp: 0,
-
-    reputation: 0,
-
-    missionsCompleted: 0,
-
-    level: 1,
-
-    bus: {
-
-      name: "RHS Starter Bus",
-
-      ownership: "RHS Travels",
-
-      status: "Borrowed",
-
-      condition: 100,
-
-      fuel: 100,
-
-      capacity: 40
-
-    }
-
-  };
-
-
-/* =====================================================
-   MISSIONS
-   ===================================================== */
-
 const missions = [
-
   {
     id: 1,
     type: "LOCAL",
-    from: "Dhaka",
-    to: "Narsingdi",
-    distance: "Approx. 50 km",
-    grossReward: 20000,
+    route: "Dhaka → Narsingdi",
+    distance: 50,
+    gross: 20000,
     fuel: 2500,
     toll: 500,
     repair: 1000,
     xp: 100,
-    reputation: 5,
-    requiredLevel: 1
+    rep: 5,
+    req: 1
   },
-
   {
     id: 2,
     type: "LOCAL",
-    from: "Narsingdi",
-    to: "Bhairab",
-    distance: "Approx. 45 km",
-    grossReward: 22000,
+    route: "Narsingdi → Bhairab",
+    distance: 45,
+    gross: 22000,
     fuel: 2800,
     toll: 600,
     repair: 1000,
     xp: 120,
-    reputation: 6,
-    requiredLevel: 2
+    rep: 6,
+    req: 2
   },
-
   {
     id: 3,
     type: "DIRECT",
-    from: "Dhaka",
-    to: "Cumilla",
-    distance: "Approx. 100 km",
-    grossReward: 35000,
+    route: "Dhaka → Cumilla",
+    distance: 100,
+    gross: 35000,
     fuel: 5000,
     toll: 1000,
     repair: 1500,
     xp: 180,
-    reputation: 10,
-    requiredLevel: 2
+    rep: 10,
+    req: 2
   },
-
   {
     id: 4,
     type: "DIRECT",
-    from: "Dhaka",
-    to: "Chattogram",
-    distance: "Approx. 240 km",
-    grossReward: 60000,
+    route: "Dhaka → Chattogram",
+    distance: 240,
+    gross: 60000,
     fuel: 11000,
     toll: 1800,
     repair: 2500,
     xp: 300,
-    reputation: 15,
-    requiredLevel: 3
+    rep: 15,
+    req: 3
   },
-
   {
     id: 5,
     type: "RESERVED",
-    from: "Dhaka",
-    to: "Sylhet Tour",
-    distance: "Approx. 240 km",
-    grossReward: 75000,
+    route: "Dhaka → Sylhet Tour",
+    distance: 240,
+    gross: 75000,
     fuel: 12000,
     toll: 1500,
     repair: 3000,
     xp: 400,
-    reputation: 20,
-    requiredLevel: 4
+    rep: 20,
+    req: 4
   }
-
 ];
 
+const buses = [
+  {
+    id: "starter",
+    name: "RHS Starter Bus",
+    price: 0,
+    ownership: "RHS Travels",
+    status: "Borrowed",
+    condition: 100,
+    fuel: 100,
+    capacity: 40,
+    economy: "Standard",
+    req: 1,
+    borrowed: true
+  },
+  {
+    id: "rk",
+    name: "Rk Travels Coach",
+    price: 6500000,
+    ownership: "Player",
+    status: "Owned",
+    condition: 100,
+    fuel: 100,
+    capacity: 45,
+    economy: "Good",
+    req: 3,
+    borrowed: false
+  },
+  {
+    id: "jj",
+    name: "J.J Travels Coach",
+    price: 8500000,
+    ownership: "Player",
+    status: "Owned",
+    condition: 100,
+    fuel: 100,
+    capacity: 48,
+    economy: "Very Good",
+    req: 4,
+    borrowed: false
+  },
+  {
+    id: "green",
+    name: "Green Travels Coach",
+    price: 12000000,
+    ownership: "Player",
+    status: "Owned",
+    condition: 100,
+    fuel: 100,
+    capacity: 52,
+    economy: "Premium",
+    req: 5,
+    borrowed: false
+  }
+];
 
-/* =====================================================
-   SAVE
-   ===================================================== */
+function defaultState() {
+  return {
+    wallet: 0,
+    xp: 0,
+    reputation: 0,
+    missionsCompleted: 0,
+    level: 1,
+    ownedBusIds: [],
+    activeBusId: "starter",
+    buses: {
+      starter: {
+        condition: 100,
+        fuel: 100
+      }
+    }
+  };
+}
+
+let state = loadState();
+
+function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (!saved) return defaultState();
+
+    const base = defaultState();
+    const merged = {
+      ...base,
+      ...saved,
+      buses: {
+        ...base.buses,
+        ...(saved.buses || {})
+      }
+    };
+
+    if (!merged.buses.starter) {
+      merged.buses.starter = { condition: 100, fuel: 100 };
+    }
+
+    return merged;
+  } catch {
+    return defaultState();
+  }
+}
 
 function saveState() {
-
-  localStorage.setItem(
-    STORAGE_KEY,
-    JSON.stringify(state)
-  );
-
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 }
-
-
-/* =====================================================
-   MONEY
-   ===================================================== */
 
 function money(value) {
-
-  return "৳" +
-    value.toLocaleString("en-BD");
-
+  return "৳" + Math.max(0, Math.round(value)).toLocaleString("en-BD");
 }
 
-
-/* =====================================================
-   LEVEL
-   ===================================================== */
-
-function calculateLevel() {
-
-  if (state.xp >= 1000) {
-    return 5;
-  }
-
-  if (state.xp >= 600) {
-    return 4;
-  }
-
-  if (state.xp >= 300) {
-    return 3;
-  }
-
-  if (state.xp >= 100) {
-    return 2;
-  }
-
+function getLevel(xp) {
+  if (xp >= 1000) return 5;
+  if (xp >= 600) return 4;
+  if (xp >= 300) return 3;
+  if (xp >= 100) return 2;
   return 1;
-
 }
 
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
+  });
 
-/* =====================================================
-   SCREEN
-   ===================================================== */
+  const target = document.getElementById(id);
+  if (target) target.classList.add("active");
 
-function showScreen(screenId) {
-
-  document
-    .querySelectorAll(".screen")
-    .forEach(screen => {
-
-      screen.classList.remove(
-        "active"
-      );
-
-    });
-
-
-  const screen =
-    document.getElementById(
-      screenId
-    );
-
-
-  if (screen) {
-
-    screen.classList.add(
-      "active"
-    );
-
-  }
-
-
-  updateUI();
-
+  renderAll();
+  window.scrollTo(0, 0);
 }
 
-
-/* =====================================================
-   PROFILE
-   ===================================================== */
-
-function updateProfile() {
-
-  const level =
-    document.getElementById(
-      "levelProfile"
-    );
-
-  const wallet =
-    document.getElementById(
-      "walletProfile"
-    );
-
-  const xp =
-    document.getElementById(
-      "xpProfile"
-    );
-
-  const rep =
-    document.getElementById(
-      "repProfile"
-    );
-
-  const missionsCompleted =
-    document.getElementById(
-      "missionsProfile"
-    );
-
-
-  if (level) {
-
-    level.textContent =
-      state.level;
-
-  }
-
-
-  if (wallet) {
-
-    wallet.textContent =
-      money(state.wallet);
-
-  }
-
-
-  if (xp) {
-
-    xp.textContent =
-      state.xp;
-
-  }
-
-
-  if (rep) {
-
-    rep.textContent =
-      state.reputation;
-
-  }
-
-
-  if (missionsCompleted) {
-
-    missionsCompleted.textContent =
-      state.missionsCompleted;
-
-  }
-
+function getBusDefinition(id) {
+  return buses.find(bus => bus.id === id);
 }
 
-
-/* =====================================================
-   GARAGE
-   ===================================================== */
-
-function updateGarage() {
-
-  const condition =
-    document.getElementById(
-      "busCondition"
-    );
-
-  const fuel =
-    document.getElementById(
-      "busFuel"
-    );
-
-  const capacity =
-    document.getElementById(
-      "busCapacity"
-    );
-
-
-  if (condition) {
-
-    condition.textContent =
-      state.bus.condition + "%";
-
+function getBusState(id) {
+  if (!state.buses[id]) {
+    state.buses[id] = {
+      condition: 100,
+      fuel: 100
+    };
   }
 
-
-  if (fuel) {
-
-    fuel.textContent =
-      state.bus.fuel + "%";
-
-  }
-
-
-  if (capacity) {
-
-    capacity.textContent =
-      state.bus.capacity;
-
-  }
-
+  return state.buses[id];
 }
 
+function renderProfile() {
+  document.getElementById("levelProfile").textContent = state.level;
+  document.getElementById("walletProfile").textContent = money(state.wallet);
+  document.getElementById("xpProfile").textContent = state.xp;
+  document.getElementById("repProfile").textContent = state.reputation;
+  document.getElementById("missionsProfile").textContent = state.missionsCompleted;
 
-/* =====================================================
-   GARAGE MESSAGE
-   ===================================================== */
-
-function garageMessage(
-  message,
-  success = true
-) {
-
-  const box =
-    document.getElementById(
-      "garageMessage"
-    );
-
-
-  if (!box) {
-
-    return;
-
-  }
-
-
-  box.className =
-    success
-      ? "result success"
-      : "result";
-
-
-  box.innerHTML =
-    message;
-
+  document.getElementById("careerLevel").textContent = state.level;
+  document.getElementById("careerXP").textContent = state.xp;
+  document.getElementById("careerRep").textContent = state.reputation;
+  document.getElementById("careerMissions").textContent = state.missionsCompleted;
 }
 
+function renderGarage() {
+  const container = document.getElementById("garageBusList");
 
-/* =====================================================
-   REPAIR BUS
-   ===================================================== */
+  const owned = [
+    "starter",
+    ...state.ownedBusIds
+  ];
 
-function repairBus() {
+  container.innerHTML = owned.map(id => {
+    const definition = getBusDefinition(id);
+    if (!definition) return "";
 
-  const missing =
-    100 - state.bus.condition;
+    const busState = getBusState(id);
+    const active = state.activeBusId === id;
 
+    return `
+      <div class="bus-card">
+        <span class="bus-status">
+          ${active ? "ACTIVE BUS" : definition.borrowed ? "BORROWED" : "OWNED"}
+        </span>
 
-  if (missing <= 0) {
+        <h3>${definition.name}</h3>
 
-    garageMessage(
-      "🔧 Your bus is already in perfect condition.",
-      false
-    );
+        <p><strong>Ownership:</strong> ${definition.ownership === "Player" ? "You" : definition.ownership}</p>
+        <p><strong>Status:</strong> ${active ? "In Service" : definition.borrowed ? "Free to Borrow" : "Owned"}</p>
 
-    return;
+        <div class="bus-info">
+          <p><strong>Condition:</strong> ${Math.round(busState.condition)}%</p>
+          <p><strong>Fuel:</strong> ${Math.round(busState.fuel)}%</p>
+          <p><strong>Capacity:</strong> ${definition.capacity}</p>
+          <p><strong>Fuel Economy:</strong> ${definition.economy}</p>
+        </div>
 
-  }
+        <div class="bus-actions">
+          ${
+            active
+              ? `<button disabled>ACTIVE BUS</button>`
+              : `<button onclick="setActiveBus('${id}')">USE THIS BUS</button>`
+          }
 
+          <button class="repair-button" onclick="repairBus('${id}')">
+            🔧 REPAIR BUS
+          </button>
 
-  const repairCost =
-    missing * 100;
-
-
-  if (state.wallet < repairCost) {
-
-    garageMessage(
-
-      `
-      <strong>Not enough money.</strong>
-      <br>
-      Repair cost:
-      ${money(repairCost)}
-      <br>
-      Your wallet:
-      ${money(state.wallet)}
-      `,
-
-      false
-
-    );
-
-    return;
-
-  }
-
-
-  state.wallet -=
-    repairCost;
-
-
-  state.bus.condition =
-    100;
-
-
-  saveState();
-
-
-  garageMessage(
-
-    `
-    🔧 <strong>Bus repaired!</strong>
-    <br>
-    Repair cost:
-    -${money(repairCost)}
-    <br>
-    Condition:
-    100%
-    `
-
-  );
-
-
-  updateUI();
-
+          <button class="refuel-button" onclick="refuelBus('${id}')">
+            ⛽ REFUEL BUS
+          </button>
+        </div>
+      </div>
+    `;
+  }).join("");
 }
 
+function renderMarket() {
+  const container = document.getElementById("busMarketList");
 
-/* =====================================================
-   REFUEL BUS
-   ===================================================== */
+  container.innerHTML = buses
+    .filter(bus => !bus.borrowed)
+    .map(bus => {
+      const owned = state.ownedBusIds.includes(bus.id);
+      const locked = state.level < bus.req;
+      const canBuy = !owned && !locked && state.wallet >= bus.price;
 
-function refuelBus() {
+      let button = "";
 
-  const missing =
-    100 - state.bus.fuel;
+      if (owned) {
+        button = `<button disabled>ALREADY OWNED</button>`;
+      } else if (locked) {
+        button = `<button disabled>🔒 REQUIRES LEVEL ${bus.req}</button>`;
+      } else if (state.wallet < bus.price) {
+        button = `<button disabled>NEED ${money(bus.price - state.wallet)} MORE</button>`;
+      } else {
+        button = `<button class="buy-button" onclick="buyBus('${bus.id}')">BUY BUS</button>`;
+      }
 
+      return `
+        <div class="market-card ${locked ? "market-locked" : ""}">
+          <h3>${bus.name}</h3>
 
-  if (missing <= 0) {
+          <div class="market-price">
+            ${money(bus.price)}
+          </div>
 
-    garageMessage(
-      "⛽ Your bus fuel tank is already full.",
-      false
-    );
+          <p><strong>Passenger Capacity:</strong> ${bus.capacity}</p>
+          <p><strong>Fuel Economy:</strong> ${bus.economy}</p>
+          <p><strong>Required Level:</strong> ${bus.req}</p>
 
-    return;
-
-  }
-
-
-  /*
-   Game fuel price:
-   ৳100 per 1% fuel
-  */
-
-  const fuelCost =
-    missing * 100;
-
-
-  if (state.wallet < fuelCost) {
-
-    garageMessage(
-
-      `
-      <strong>Not enough money.</strong>
-      <br>
-      Refuel cost:
-      ${money(fuelCost)}
-      <br>
-      Your wallet:
-      ${money(state.wallet)}
-      `,
-
-      false
-
-    );
-
-    return;
-
-  }
-
-
-  state.wallet -=
-    fuelCost;
-
-
-  state.bus.fuel =
-    100;
-
-
-  saveState();
-
-
-  garageMessage(
-
-    `
-    ⛽ <strong>Bus refueled!</strong>
-    <br>
-    Fuel cost:
-    -${money(fuelCost)}
-    <br>
-    Fuel:
-    100%
-    `
-
-  );
-
-
-  updateUI();
-
+          ${button}
+        </div>
+      `;
+    }).join("");
 }
-
-
-/* =====================================================
-   CAREER
-   ===================================================== */
-
-function updateCareer() {
-
-  const level =
-    document.getElementById(
-      "careerLevel"
-    );
-
-  const xp =
-    document.getElementById(
-      "careerXP"
-    );
-
-  const rep =
-    document.getElementById(
-      "careerRep"
-    );
-
-  const missionsCompleted =
-    document.getElementById(
-      "careerMissions"
-    );
-
-
-  if (level) {
-
-    level.textContent =
-      state.level;
-
-  }
-
-
-  if (xp) {
-
-    xp.textContent =
-      state.xp;
-
-  }
-
-
-  if (rep) {
-
-    rep.textContent =
-      state.reputation;
-
-  }
-
-
-  if (missionsCompleted) {
-
-    missionsCompleted.textContent =
-      state.missionsCompleted;
-
-  }
-
-}
-
-
-/* =====================================================
-   MISSION TAG
-   ===================================================== */
-
-function tagClass(type) {
-
-  if (type === "DIRECT") {
-
-    return "tag direct";
-
-  }
-
-
-  if (type === "RESERVED") {
-
-    return "tag reserved";
-
-  }
-
-
-  return "tag";
-
-}
-
-
-/* =====================================================
-   RENDER MISSIONS
-   ===================================================== */
 
 function renderMissions() {
+  const container = document.getElementById("missionList");
+  document.getElementById("missionCount").textContent = missions.length;
 
-  const missionList =
-    document.getElementById(
-      "missionList"
-    );
+  container.innerHTML = missions.map(mission => {
+    const locked = state.level < mission.req;
 
-
-  const missionCount =
-    document.getElementById(
-      "missionCount"
-    );
-
-
-  if (!missionList) {
-
-    return;
-
-  }
-
-
-  missionList.innerHTML =
-    "";
-
-
-  if (missionCount) {
-
-    missionCount.textContent =
-      missions.length;
-
-  }
-
-
-  missions.forEach(
-    mission => {
-
-      const locked =
-        state.level <
-        mission.requiredLevel;
-
-
-      const card =
-        document.createElement(
-          "div"
-        );
-
-
-      card.className =
-        "mission-card" +
-        (
-          locked
-            ? " locked"
-            : ""
-        );
-
-
-      card.innerHTML = `
-
-        <div class="mission-top">
-
-          <span class="${tagClass(
-            mission.type
-          )}">
-            ${mission.type}
-          </span>
-
-          <span class="difficulty">
-            Level ${mission.requiredLevel}
-          </span>
-
+    return `
+      <div class="mission-card ${locked ? "locked" : ""}">
+        <div class="mission-tags">
+          <span class="mission-tag">${mission.type}</span>
+          <span class="mission-tag">${mission.distance} km</span>
+          <span class="mission-tag">Level ${mission.req}</span>
         </div>
 
-
-        <div class="route">
-
-          ${mission.from}
-
-          <span class="route-arrow">
-            →
-          </span>
-
-          ${mission.to}
-
-        </div>
-
-
-        <div class="route-info">
-
-          ${mission.distance}
-
-        </div>
-
+        <h3>${mission.route}</h3>
 
         <div class="mission-data">
-
-          <p>
-            <strong>Gross Reward:</strong>
-            ${money(
-              mission.grossReward
-            )}
-          </p>
-
-          <p>
-            <strong>Fuel:</strong>
-            -${money(
-              mission.fuel
-            )}
-          </p>
-
-          <p>
-            <strong>Toll:</strong>
-            -${money(
-              mission.toll
-            )}
-          </p>
-
-          <p>
-            <strong>Repair:</strong>
-            -${money(
-              mission.repair
-            )}
-          </p>
-
-          <p>
-            <strong>RHS Share:</strong>
-            ${RHS_SHARE_PERCENT}%
-          </p>
-
+          <p><strong>Gross Reward:</strong> ${money(mission.gross)}</p>
+          <p><strong>Fuel Cost:</strong> −${money(mission.fuel)}</p>
+          <p><strong>Toll:</strong> −${money(mission.toll)}</p>
+          <p><strong>Repair/Damage:</strong> −${money(mission.repair)}</p>
+          <p><strong>RHS Share:</strong> −${money(mission.gross * RHS_SHARE_PERCENT / 100)}</p>
+          <p><strong>XP:</strong> +${mission.xp}</p>
+          <p><strong>Reputation:</strong> +${mission.rep}</p>
         </div>
-
 
         ${
           locked
-
-            ?
-
-            `
-            <div class="lock-label">
-              🔒 Requires Level
-              ${mission.requiredLevel}
-            </div>
-            `
-
-            :
-
-            `
-            <button
-              onclick="
-                startMission(
-                  ${mission.id}
-                )
-              "
-            >
-              START MISSION
-            </button>
-            `
+            ? `<button disabled>🔒 LOCKED — REQUIRES LEVEL ${mission.req}</button>`
+            : `<button onclick="completeMission(${mission.id})">START / COMPLETE MISSION</button>`
         }
-
-      `;
-
-
-      missionList.appendChild(
-        card
-      );
-
-    }
-  );
-
-}
-
-
-/* =====================================================
-   START MISSION
-   ===================================================== */
-
-function startMission(id) {
-
-  const mission =
-    missions.find(
-      item =>
-        item.id === id
-    );
-
-
-  if (!mission) {
-
-    return;
-
-  }
-
-
-  if (
-    state.level <
-    mission.requiredLevel
-  ) {
-
-    return;
-
-  }
-
-
-  /*
-   The bus must have enough fuel
-   and must be in usable condition.
-  */
-
-  if (state.bus.fuel <= 0) {
-
-    const result =
-      document.getElementById(
-        "missionResult"
-      );
-
-
-    if (result) {
-
-      result.className =
-        "result";
-
-      result.innerHTML = `
-        <strong>⛽ Bus cannot start.</strong>
-        <br>
-        Your bus has no fuel.
-        <br>
-        Go to Garage and refuel.
-      `;
-
-    }
-
-    return;
-
-  }
-
-
-  if (state.bus.condition <= 0) {
-
-    const result =
-      document.getElementById(
-        "missionResult"
-      );
-
-
-    if (result) {
-
-      result.className =
-        "result";
-
-      result.innerHTML = `
-        <strong>🔧 Bus cannot start.</strong>
-        <br>
-        Your bus needs repair.
-        <br>
-        Go to Garage and repair it.
-      `;
-
-    }
-
-    return;
-
-  }
-
-
-  /* RHS SHARE */
-
-  const rhsShare =
-    Math.floor(
-      mission.grossReward *
-      RHS_SHARE_PERCENT /
-      100
-    );
-
-
-  /* NET */
-
-  const net =
-    mission.grossReward
-    - mission.fuel
-    - mission.toll
-    - mission.repair
-    - rhsShare;
-
-
-  /* PLAYER */
-
-  state.wallet +=
-    net;
-
-
-  state.xp +=
-    mission.xp;
-
-
-  state.reputation +=
-    mission.reputation;
-
-
-  state.missionsCompleted +=
-    1;
-
-
-  /* =================================================
-     BUS FUEL
-     ================================================= */
-
-  const fuelUsed =
-    Math.min(
-      state.bus.fuel,
-      Math.max(
-        5,
-        Math.floor(
-          mission.fuel / 500
-        )
-      )
-    );
-
-
-  state.bus.fuel -=
-    fuelUsed;
-
-
-  /* =================================================
-     BUS CONDITION
-     ================================================= */
-
-  const conditionUsed =
-    Math.min(
-      state.bus.condition,
-      Math.max(
-        1,
-        Math.floor(
-          mission.repair / 500
-        )
-      )
-    );
-
-
-  state.bus.condition -=
-    conditionUsed;
-
-
-  /* LEVEL */
-
-  state.level =
-    calculateLevel();
-
-
-  saveState();
-
-
-  /* RESULT */
-
-  const result =
-    document.getElementById(
-      "missionResult"
-    );
-
-
-  if (result) {
-
-    result.className =
-      "result success";
-
-
-    result.innerHTML = `
-
-      <h3>
-        Mission Completed!
-      </h3>
-
-
-      <p>
-        <strong>Route:</strong>
-        ${mission.from}
-        →
-        ${mission.to}
-      </p>
-
-
-      <p>
-        <strong>Gross Reward:</strong>
-        ${money(
-          mission.grossReward
-        )}
-      </p>
-
-
-      <p>
-        <strong>Fuel:</strong>
-        -${money(
-          mission.fuel
-        )}
-      </p>
-
-
-      <p>
-        <strong>Toll:</strong>
-        -${money(
-          mission.toll
-        )}
-      </p>
-
-
-      <p>
-        <strong>Repair:</strong>
-        -${money(
-          mission.repair
-        )}
-      </p>
-
-
-      <p>
-        <strong>RHS Share:</strong>
-        -${money(
-          rhsShare
-        )}
-      </p>
-
-
-      <hr>
-
-
-      <p>
-        <strong>
-          Your Net Earnings:
-        </strong>
-
-        ${money(net)}
-      </p>
-
-
-      <p>
-        <strong>XP:</strong>
-        +${mission.xp}
-      </p>
-
-
-      <p>
-        <strong>Reputation:</strong>
-        +${mission.reputation}
-      </p>
-
-
-      <hr>
-
-
-      <p>
-        <strong>
-          Bus Fuel Used:
-        </strong>
-
-        ${fuelUsed}%
-      </p>
-
-
-      <p>
-        <strong>
-          Bus Fuel Remaining:
-        </strong>
-
-        ${state.bus.fuel}%
-      </p>
-
-
-      <p>
-        <strong>
-          Bus Condition:
-        </strong>
-
-        ${state.bus.condition}%
-      </p>
-
-
-      <p>
-        <strong>
-          Current Level:
-        </strong>
-
-        ${state.level}
-      </p>
-
+      </div>
     `;
-
-  }
-
-
-  updateUI();
-
+  }).join("");
 }
 
+function renderAll() {
+  state.level = getLevel(state.xp);
 
-/* =====================================================
-   UPDATE UI
-   ===================================================== */
-
-function updateUI() {
-
-  state.level =
-    calculateLevel();
-
-
-  updateProfile();
-
-  updateGarage();
-
-  updateCareer();
-
+  renderProfile();
+  renderGarage();
+  renderMarket();
   renderMissions();
 
+  saveState();
 }
 
+function setMessage(id, html, type = "") {
+  const box = document.getElementById(id);
+  box.innerHTML = html;
+  box.classList.remove("hidden", "success", "error");
 
-/* =====================================================
-   START
-   ===================================================== */
+  if (type) box.classList.add(type);
+}
 
-updateUI();
+function setActiveBus(id) {
+  if (id !== "starter" && !state.ownedBusIds.includes(id)) return;
+
+  state.activeBusId = id;
+  saveState();
+  renderAll();
+
+  setMessage(
+    "garageMessage",
+    `<strong>${getBusDefinition(id).name}</strong> is now your active bus.`,
+    "success"
+  );
+}
+
+function buyBus(id) {
+  const bus = getBusDefinition(id);
+
+  if (!bus || bus.borrowed) return;
+
+  if (state.ownedBusIds.includes(id)) {
+    setMessage("marketMessage", "You already own this bus.", "error");
+    return;
+  }
+
+  if (state.level < bus.req) {
+    setMessage(
+      "marketMessage",
+      `You need Level ${bus.req} to buy this bus.`,
+      "error"
+    );
+    return;
+  }
+
+  if (state.wallet < bus.price) {
+    setMessage(
+      "marketMessage",
+      `Not enough money. You need ${money(bus.price - state.wallet)} more.`,
+      "error"
+    );
+    return;
+  }
+
+  state.wallet -= bus.price;
+  state.ownedBusIds.push(id);
+  state.buses[id] = {
+    condition: 100,
+    fuel: 100
+  };
+
+  state.activeBusId = id;
+
+  saveState();
+  renderAll();
+
+  setMessage(
+    "marketMessage",
+    `<strong>${bus.name}</strong> purchased successfully! It is now your active bus.`,
+    "success"
+  );
+}
+
+function repairBus(id) {
+  const definition = getBusDefinition(id);
+  const bus = getBusState(id);
+
+  const missing = Math.max(0, 100 - bus.condition);
+
+  if (missing <= 0) {
+    setMessage(
+      "garageMessage",
+      `${definition.name} does not need repair.`,
+      "success"
+    );
+    return;
+  }
+
+  const cost = Math.ceil(missing) * 100;
+
+  if (state.wallet < cost) {
+    setMessage(
+      "garageMessage",
+      `Repair costs ${money(cost)}. You need ${money(cost - state.wallet)} more.`,
+      "error"
+    );
+    return;
+  }
+
+  state.wallet -= cost;
+  bus.condition = 100;
+
+  saveState();
+  renderAll();
+
+  setMessage(
+    "garageMessage",
+    `${definition.name} repaired for ${money(cost)}.`,
+    "success"
+  );
+}
+
+function refuelBus(id) {
+  const definition = getBusDefinition(id);
+  const bus = getBusState(id);
+
+  const missing = Math.max(0, 100 - bus.fuel);
+
+  if (missing <= 0) {
+    setMessage(
+      "garageMessage",
+      `${definition.name} already has full fuel.`,
+      "success"
+    );
+    return;
+  }
+
+  const cost = Math.ceil(missing) * 100;
+
+  if (state.wallet < cost) {
+    setMessage(
+      "garageMessage",
+      `Refueling costs ${money(cost)}. You need ${money(cost - state.wallet)} more.`,
+      "error"
+    );
+    return;
+  }
+
+  state.wallet -= cost;
+  bus.fuel = 100;
+
+  saveState();
+  renderAll();
+
+  setMessage(
+    "garageMessage",
+    `${definition.name} refueled for ${money(cost)}.`,
+    "success"
+  );
+}
+
+function completeMission(id) {
+  const mission = missions.find(item => item.id === id);
+
+  if (!mission) return;
+
+  if (state.level < mission.req) {
+    setMessage(
+      "missionResult",
+      `You need Level ${mission.req} for this mission.`,
+      "error"
+    );
+    return;
+  }
+
+  const activeDefinition = getBusDefinition(state.activeBusId);
+  const activeBus = getBusState(state.activeBusId);
+
+  if (!activeDefinition || !activeBus) return;
+
+  if (activeBus.fuel <= 0) {
+    setMessage(
+      "missionResult",
+      "Your bus has no fuel. Refuel before starting a mission.",
+      "error"
+    );
+    return;
+  }
+
+  if (activeBus.condition <= 0) {
+    setMessage(
+      "missionResult",
+      "Your bus is badly damaged. Repair it before starting a mission.",
+      "error"
+    );
+    return;
+  }
+
+  const rhsShare = mission.gross * RHS_SHARE_PERCENT / 100;
+  const net = mission.gross - mission.fuel - mission.toll - mission.repair - rhsShare;
+
+  activeBus.fuel = Math.max(
+    0,
+    activeBus.fuel - Math.max(5, mission.distance / 5)
+  );
+
+  activeBus.condition = Math.max(
+    0,
+    activeBus.condition - Math.max(2, mission.repair / 500)
+  );
+
+  state.wallet += net;
+  state.xp += mission.xp;
+  state.reputation += mission.rep;
+  state.missionsCompleted += 1;
+  state.level = getLevel(state.xp);
+
+  saveState();
+  renderAll();
+
+  setMessage(
+    "missionResult",
+    `
+      <strong>Mission Completed!</strong><br><br>
+      Route: ${mission.route}<br>
+      Gross Reward: ${money(mission.gross)}<br>
+      Fuel: −${money(mission.fuel)}<br>
+      Toll: −${money(mission.toll)}<br>
+      Repair/Damage: −${money(mission.repair)}<br>
+      RHS 25% Share: −${money(rhsShare)}<br>
+      <strong>Net Earnings: ${money(net)}</strong><br><br>
+      +${mission.xp} XP<br>
+      +${mission.rep} Reputation<br><br>
+      Bus Fuel: ${Math.round(activeBus.fuel)}%<br>
+      Bus Condition: ${Math.round(activeBus.condition)}%<br>
+      Current Wallet: ${money(state.wallet)}
+    `,
+    "success"
+  );
+}
+
+renderAll();
