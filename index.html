@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0b3b35">
-  <meta name="description" content="RHS Transport Simulator - Bangladesh Transport Career">
   <title>RHS Transport Simulator</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -17,9 +16,8 @@
 
 <main id="home" class="screen active">
   <section class="hero">
-    <div class="hero-badge">🇧🇩 v1.0</div>
     <h2>Welcome, Driver!</h2>
-    <p>Start with RHS Travels, complete transport missions, earn money and build your career.</p>
+    <p>Start your transport career with RHS Travels.</p>
     <button onclick="showScreen('career')">START CAREER</button>
     <button onclick="showScreen('rhs')">RHS TRAVELS</button>
     <button onclick="showScreen('garage')">GARAGE</button>
@@ -91,7 +89,6 @@
       <p><strong>Reputation:</strong> <span id="careerRep">0</span></p>
       <p><strong>Missions Completed:</strong> <span id="careerMissions">0</span></p>
     </div>
-
     <div class="career-path">
       <h3>Career Path</h3>
       <div class="career-step active"><strong>Level 1</strong><span>RHS Driver</span></div>
@@ -100,6 +97,54 @@
       <div class="career-step"><strong>Level 4</strong><span>Reserved / Tour Driver</span></div>
       <div class="career-step"><strong>Future</strong><span>Bus Operator</span></div>
       <div class="career-step"><strong>Future</strong><span>Company Owner</span></div>
+    </div>
+  </section>
+</main>
+
+<!-- NEW DRIVING SCREEN -->
+<main id="drive" class="screen">
+  <section class="panel drive-panel">
+    <div class="drive-top">
+      <button class="back-button" onclick="endDrive()">← EXIT DRIVE</button>
+      <div>
+        <strong id="driveMissionTitle">Mission</strong>
+        <div id="driveRouteText">Route</div>
+      </div>
+    </div>
+
+    <div class="drive-hud">
+      <div><span>Speed</span><strong><span id="speedValue">0</span> km/h</strong></div>
+      <div><span>Distance</span><strong><span id="distanceValue">0</span> / <span id="distanceTotal">0</span> km</strong></div>
+      <div><span>Fuel</span><strong><span id="driveFuel">100</span>%</strong></div>
+      <div><span>Condition</span><strong><span id="driveCondition">100</span>%</strong></div>
+    </div>
+
+    <div class="road-game" id="roadGame">
+      <div class="road-sky"></div>
+      <div class="road">
+        <div class="road-line line-a"></div>
+        <div class="road-line line-b"></div>
+        <div class="road-line line-c"></div>
+        <div id="playerBus" class="player-bus">🚌</div>
+        <div id="trafficCar" class="traffic-car">🚗</div>
+      </div>
+      <div class="road-message" id="roadMessage">Press ACCELERATE to start.</div>
+    </div>
+
+    <div class="drive-stats">
+      <div><span>Mission Reward</span><strong id="driveGross">৳0</strong></div>
+      <div><span>Progress</span><strong id="progressPercent">0%</strong></div>
+    </div>
+
+    <div class="drive-controls">
+      <button class="steer-button" onclick="steer(-1)">◀</button>
+      <button class="brake-button" onclick="brake()">🛑 BRAKE</button>
+      <button class="accelerate-button" onclick="accelerate()">⬆️ ACCELERATE</button>
+      <button class="steer-button" onclick="steer(1)">▶</button>
+    </div>
+
+    <div class="drive-help">
+      <p>Phone controls: hold/tap ACCELERATE to move. Use steering to avoid traffic. Brake to slow down.</p>
     </div>
   </section>
 </main>

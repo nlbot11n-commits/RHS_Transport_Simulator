@@ -1,293 +1,58 @@
-* {
-  box-sizing: border-box;
-}
+*{box-sizing:border-box}
+body{margin:0;padding:0 0 80px;font-family:Arial,sans-serif;background:#071f1c;color:#fff}
+.top-header{background:#0b3b35;padding:18px 15px;text-align:center;border-bottom:2px solid #d4af37}
+.top-header h1{margin:0;font-size:22px}.top-header p{margin:6px 0 0;color:#c9d8d5;font-size:14px}
+.screen{display:none;padding:15px}.screen.active{display:block}
+.hero{background:#0d302c;border-radius:15px;padding:25px 18px;margin-top:15px;text-align:center;border:1px solid #18544c}
+.hero h2{margin-top:0}.hero p,.panel>p{color:#c9d8d5;line-height:1.5}
+.panel{max-width:650px;margin:15px auto}.panel h2{margin-top:5px;color:#d4af37}
+button{width:100%;border:0;border-radius:10px;padding:13px;margin:7px 0;font-size:15px;font-weight:bold;background:#d4af37;color:#071f1c;cursor:pointer}
+button:active{transform:scale(.98)}
+.profile-card,.company-card,.career-card,.bus-card,.market-card,.mission-card{background:#0d302c;border:1px solid #18544c;border-radius:15px;padding:18px;margin:15px 0}
+.profile-card p,.company-card p,.career-card p{margin:10px 0}
+.bus-card h3,.market-card h3,.mission-card h3{margin-top:0;color:#d4af37}
+.bus-status{display:inline-block;padding:6px 10px;border-radius:20px;background:#164d43;font-size:12px;font-weight:bold}
+.bus-info,.mission-data{border-top:1px solid #18544c;margin-top:12px;padding-top:10px}
+.bus-info p,.market-card p,.mission-card p{margin:8px 0}
+.bus-actions{margin-top:15px}.repair-button{background:#b8860b}.refuel-button{background:#4caf50;color:#fff}
+.market-price{font-size:20px;font-weight:bold;margin:14px 0}.locked{opacity:.55}.locked button{background:#555;color:#ccc;cursor:not-allowed}
+.mission-tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.mission-tag{background:#164d43;padding:6px 9px;border-radius:8px;font-size:12px}
+.route{font-size:18px;font-weight:bold;margin:12px 0}
+.career-path{margin-top:20px}.career-path h3{color:#d4af37}
+.career-step{display:flex;justify-content:space-between;gap:10px;background:#0d302c;border:1px solid #18544c;border-radius:10px;padding:13px;margin:8px 0}
+.career-step span{color:#c9d8d5}.career-step.active{border-color:#d4af37}
+.result{background:#0d302c;border:1px solid #d4af37;border-radius:12px;padding:15px;margin-top:15px;line-height:1.6}.result.success{border-color:#4caf50}.hidden{display:none}
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;height:68px;background:#0b3b35;border-top:1px solid #18544c;display:flex;z-index:1000}
+.bottom-nav button{flex:1;margin:0;padding:7px 3px;border-radius:0;background:transparent;color:#fff;font-size:18px}
+.bottom-nav button span{display:block;font-size:10px;margin-top:3px;color:#c9d8d5}
 
-:root {
-  --bg: #071f1c;
-  --panel: #0d302c;
-  --panel2: #103b35;
-  --line: #18544c;
-  --gold: #d4af37;
-  --text: #ffffff;
-  --muted: #c9d8d5;
-  --green: #4caf50;
-  --red: #d9534f;
-}
+/* DRIVE SCREEN */
+.drive-panel{max-width:720px}
+.drive-top{display:flex;align-items:center;gap:10px;background:#0d302c;border:1px solid #18544c;border-radius:12px;padding:10px}
+.back-button{width:auto;margin:0;padding:10px;background:#555;color:#fff;font-size:12px}
+.drive-top strong{color:#d4af37}.drive-top div div{color:#c9d8d5;font-size:12px;margin-top:3px}
+.drive-hud{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0}
+.drive-hud div,.drive-stats div{background:#0d302c;border:1px solid #18544c;border-radius:10px;padding:10px;text-align:center}
+.drive-hud span,.drive-stats span{display:block;color:#aebfbb;font-size:11px}.drive-hud strong,.drive-stats strong{display:block;margin-top:4px;font-size:14px}
+.road-game{height:390px;position:relative;overflow:hidden;border-radius:16px;border:2px solid #18544c;background:#6fa0b0}
+.road-sky{position:absolute;top:0;left:0;right:0;height:42%;background:linear-gradient(#76a9b9,#b9d0d0)}
+.road{position:absolute;left:12%;right:12%;top:28%;bottom:-5%;background:#333;transform:perspective(300px) rotateX(8deg);border-left:12px solid #777;border-right:12px solid #777}
+.road:before,.road:after{content:"";position:absolute;top:0;bottom:0;width:18%;background:#4f8a4f;z-index:-1}
+.road:before{right:100%}.road:after{left:100%}
+.road-line{position:absolute;width:7px;height:70px;background:#eee;left:50%;transform:translateX(-50%);animation:roadMove .7s linear infinite}
+.line-a{top:-80px}.line-b{top:120px}.line-c{top:320px}
+@keyframes roadMove{from{transform:translate(-50%,-80px)}to{transform:translate(-50%,100px)}}
+.player-bus{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);font-size:62px;transition:left .18s;z-index:5;filter:drop-shadow(0 5px 2px #111)}
+.traffic-car{position:absolute;top:-70px;left:32%;font-size:45px;z-index:4;transition:left .18s}
+.road-message{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:#071f1cdd;border-radius:20px;padding:8px 14px;font-size:12px;z-index:10;text-align:center;white-space:nowrap}
+.drive-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.drive-controls{display:grid;grid-template-columns:1fr 1.4fr 1.7fr 1fr;gap:6px}
+.drive-controls button{margin:0;padding:14px 4px}.steer-button{background:#164d43;color:#fff}.brake-button{background:#b33a3a;color:#fff}.accelerate-button{background:#4caf50;color:#fff}
+.drive-help{color:#aebfbb;text-align:center;font-size:12px}
+.drive-help p{margin:10px 0}
 
-body {
-  margin: 0;
-  padding: 0 0 80px;
-  font-family: Arial, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-}
-
-button {
-  width: 100%;
-  border: 0;
-  border-radius: 10px;
-  padding: 13px;
-  margin: 7px 0;
-  font-size: 15px;
-  font-weight: bold;
-  background: var(--gold);
-  color: var(--bg);
-  cursor: pointer;
-}
-
-button:active {
-  transform: scale(.98);
-}
-
-.top-header {
-  background: #0b3b35;
-  padding: 18px 15px;
-  text-align: center;
-  border-bottom: 2px solid var(--gold);
-}
-
-.top-header h1 {
-  margin: 0;
-  font-size: 22px;
-}
-
-.top-header p {
-  margin: 6px 0 0;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.screen {
-  display: none;
-  padding: 15px;
-}
-
-.screen.active {
-  display: block;
-}
-
-.hero,
-.profile-card,
-.company-card,
-.career-card,
-.bus-card,
-.market-card,
-.mission-card {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 15px;
-  padding: 18px;
-}
-
-.hero {
-  max-width: 650px;
-  margin: 15px auto;
-  text-align: center;
-}
-
-.hero h2 {
-  margin-top: 8px;
-}
-
-.hero p,
-.panel > p,
-.market-card p,
-.bus-card p,
-.mission-card p {
-  color: var(--muted);
-  line-height: 1.5;
-}
-
-.hero-badge {
-  display: inline-block;
-  background: var(--panel2);
-  border: 1px solid var(--gold);
-  padding: 6px 10px;
-  border-radius: 20px;
-  font-size: 12px;
-}
-
-.panel {
-  max-width: 650px;
-  margin: 15px auto;
-}
-
-.panel h2,
-.market-card h3,
-.bus-card h3,
-.company-card h3,
-.career-path h3 {
-  color: var(--gold);
-}
-
-.profile-card,
-.company-card,
-.career-card,
-.bus-card,
-.market-card,
-.mission-card {
-  margin-top: 15px;
-}
-
-.profile-card p,
-.company-card p,
-.career-card p {
-  margin: 10px 0;
-}
-
-.bus-status,
-.mission-tag {
-  display: inline-block;
-  padding: 6px 10px;
-  border-radius: 20px;
-  background: #164d43;
-  font-size: 12px;
-  font-weight: bold;
-  margin: 2px;
-}
-
-.bus-info,
-.mission-data {
-  border-top: 1px solid var(--line);
-  margin-top: 12px;
-  padding-top: 10px;
-}
-
-.bus-actions {
-  margin-top: 15px;
-}
-
-.repair-button {
-  background: #b8860b;
-}
-
-.refuel-button {
-  background: var(--green);
-  color: #fff;
-}
-
-.market-price {
-  font-size: 20px;
-  font-weight: bold;
-  color: #fff;
-  margin: 14px 0;
-}
-
-.buy-button {
-  background: var(--gold);
-}
-
-.market-locked,
-.locked {
-  opacity: .55;
-}
-
-.market-locked button,
-.locked button {
-  background: #555;
-  color: #ccc;
-  cursor: not-allowed;
-}
-
-.route {
-  font-size: 18px;
-  font-weight: bold;
-  margin: 12px 0;
-}
-
-.mission-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  margin: 12px 0;
-}
-
-.mission-data p {
-  margin: 7px 0;
-}
-
-.result {
-  background: var(--panel);
-  border: 1px solid var(--gold);
-  border-radius: 12px;
-  padding: 15px;
-  margin-top: 15px;
-  line-height: 1.6;
-}
-
-.result.success {
-  border-color: var(--green);
-}
-
-.result.error {
-  border-color: var(--red);
-}
-
-.hidden {
-  display: none !important;
-}
-
-.career-path {
-  margin-top: 20px;
-}
-
-.career-step {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 13px;
-  margin: 8px 0;
-}
-
-.career-step span {
-  color: var(--muted);
-}
-
-.career-step.active {
-  border-color: var(--gold);
-}
-
-.bottom-nav {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 68px;
-  background: #0b3b35;
-  border-top: 1px solid var(--line);
-  display: flex;
-  z-index: 1000;
-}
-
-.bottom-nav button {
-  flex: 1;
-  margin: 0;
-  padding: 7px 3px;
-  border-radius: 0;
-  background: transparent;
-  color: #fff;
-  font-size: 18px;
-}
-
-.bottom-nav button span {
-  display: block;
-  font-size: 10px;
-  margin-top: 3px;
-  color: var(--muted);
-}
-
-@media (max-width: 480px) {
-  .top-header h1 {
-    font-size: 19px;
-  }
-
-  .hero,
-  .market-card,
-  .bus-card,
-  .mission-card {
-    padding: 15px;
-  }
+@media(max-width:480px){
+.top-header h1{font-size:19px}.panel{width:100%}.hero{padding:22px 14px}
+.market-card,.bus-card,.mission-card{padding:15px}.drive-hud{grid-template-columns:repeat(2,1fr)}
+.road-game{height:340px}.drive-controls{grid-template-columns:.8fr 1.15fr 1.5fr .8fr}.drive-controls button{font-size:12px}
 }

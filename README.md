@@ -1,61 +1,18 @@
-# RHS Transport Simulator v1.0
+# RHS Transport Simulator v1.1
 
-A phone-friendly browser prototype for a Bangladesh transport career simulator.
+Phone-first web prototype for a Bangladesh transport simulator.
 
-## Current features
+## v1.1
+- Playable driving screen
+- Accelerate, brake and steering controls
+- Speed and route progress
+- Fuel and bus condition during driving
+- Simple traffic and collision system
+- Mission completion
+- Wallet, XP and reputation
+- Existing garage, bus market and mission systems
 
-- RHS Travels starting employer
-- Free borrowed starter bus
-- Driver profile
-- Wallet
-- XP and reputation
-- Career levels
-- Local / Direct / Reserved missions
-- 25% RHS commission
-- Fuel, toll and repair mission costs
-- Bus condition and fuel
-- Garage
-- Repair and refuel
-- Bus Market
-- Locked buses and progression
-- LocalStorage save system
-- Mobile-friendly UI
+## Run
+Open `index.html` in a browser or deploy the project with GitHub Pages.
 
-## Start
-
-Open `index.html` in a browser.
-
-## GitHub Pages
-
-Upload these files to the repository root:
-
-- index.html
-- style.css
-- app.js
-- README.md
-
-Then enable GitHub Pages from the repository settings.
-
-## Important
-
-This is a prototype. Bus prices, mission rewards, costs and progression are fictional game-balance values and are not official Bangladesh transport prices or fees.
-
-## Future versions
-
-Planned later systems include:
-
-- Real driving controls
-- Bangladesh road map
-- Bus stops and passenger pickup
-- Traffic AI
-- Physical toll plazas
-- Better fuel economy simulation
-- Damage and repair gameplay
-- More buses
-- Drivers as purchasable assets
-- Company ownership
-- Taxes and registration as game systems
-- Weather and day/night
-- Terminals and depots
-- More vehicle types
-- Android/Play Store build
+This is a prototype. It does not yet represent real-world Bangladesh legal fees or exact road simulation.
