@@ -1,0 +1,112 @@
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  font-family: Arial, sans-serif;
+  background: #081c19;
+  color: #f4f7f6;
+}
+
+body {
+  min-height: 100vh;
+}
+
+.game {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 18px;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.badge {
+  font-size: 12px;
+  letter-spacing: 1px;
+  opacity: 0.8;
+  margin-bottom: 18px;
+}
+
+h1 {
+  font-size: 38px;
+  margin: 0 0 12px;
+}
+
+h2 {
+  margin-top: 0;
+}
+
+p {
+  line-height: 1.5;
+}
+
+button {
+  border: 0;
+  border-radius: 14px;
+  padding: 15px 22px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  background: #ffffff;
+  color: #0b3b35;
+  margin-top: 12px;
+}
+
+.panel {
+  margin-top: 30px;
+  background: #102b27;
+  border-radius: 20px;
+  padding: 20px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.stats div {
+  background: #173a35;
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.stats span {
+  display: block;
+  opacity: 0.7;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.stats strong {
+  font-size: 17px;
+}
+
+.mission {
+  background: #f4f7f6;
+  color: #102b27;
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.result {
+  margin-top: 18px;
+  background: #173a35;
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.hidden {
+  display: none;
+}

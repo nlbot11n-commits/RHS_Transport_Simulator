@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b3b35">
+  <title>RHS Transport Simulator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main class="game">
+    <section class="hero">
+      <div class="badge">🇧🇩 BANGLADESH TRANSPORT SIMULATOR</div>
+      <h1>RHS Transport Simulator</h1>
+      <p>Start your journey with RHS Travels.</p>
+      <button id="startButton">START GAME</button>
+    </section>
+
+    <section id="gamePanel" class="panel hidden">
+      <h2>Driver Profile</h2>
+      <div class="stats">
+        <div><span>Company</span><strong>RHS Travels</strong></div>
+        <div><span>Wallet</span><strong id="wallet">৳0</strong></div>
+        <div><span>Bus</span><strong>Borrowed</strong></div>
+      </div>
+
+      <div class="mission">
+        <h2>First Mission</h2>
+        <p><strong>Route:</strong> Dhaka → Narsingdi</p>
+        <p><strong>Mode:</strong> Local</p>
+        <p><strong>Gross Reward:</strong> ৳20,000</p>
+
+        <button id="completeButton">COMPLETE MISSION</button>
+      </div>
+
+      <div id="result" class="result hidden"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
