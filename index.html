@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
   <meta charset="UTF-8">
 
   <meta
@@ -15,467 +17,651 @@
 
   <title>RHS Transport Simulator</title>
 
-  <link rel="stylesheet" href="style.css">
+  <link
+    rel="stylesheet"
+    href="style.css"
+  >
+
 </head>
+
 
 <body>
 
-  <!-- ================================================= -->
-  <!-- HEADER -->
-  <!-- ================================================= -->
 
-  <header class="top-header">
+<!-- ================================================= -->
+<!-- HEADER -->
+<!-- ================================================= -->
 
-    <h1>RHS Transport Simulator</h1>
+<header class="top-header">
 
-    <p>Bangladesh Transport Career</p>
+  <h1>RHS Transport Simulator</h1>
 
-  </header>
+  <p>Bangladesh Transport Career</p>
+
+</header>
 
 
-  <!-- ================================================= -->
-  <!-- MAIN MENU -->
-  <!-- ================================================= -->
 
-  <main id="home" class="screen active">
+<!-- ================================================= -->
+<!-- HOME -->
+<!-- ================================================= -->
 
-    <section class="hero">
+<main
+  id="home"
+  class="screen active"
+>
 
-      <h2>Welcome, Driver!</h2>
+  <section class="hero">
+
+    <h2>Welcome, Driver!</h2>
+
+    <p>
+      Start your transport career with RHS Travels.
+    </p>
+
+
+    <button
+      onclick="showScreen('career')"
+    >
+      START CAREER
+    </button>
+
+
+    <button
+      onclick="showScreen('rhs')"
+    >
+      RHS TRAVELS
+    </button>
+
+
+    <button
+      onclick="showScreen('garage')"
+    >
+      GARAGE
+    </button>
+
+
+    <button
+      onclick="showScreen('missions')"
+    >
+      MISSION BOARD
+    </button>
+
+
+    <button
+      onclick="showScreen('profile')"
+    >
+      PROFILE
+    </button>
+
+  </section>
+
+</main>
+
+
+
+<!-- ================================================= -->
+<!-- PROFILE -->
+<!-- ================================================= -->
+
+<main
+  id="profile"
+  class="screen"
+>
+
+  <section class="panel">
+
+    <h2>Driver Profile</h2>
+
+
+    <div class="profile-card">
 
       <p>
-        Start your transport career with RHS Travels.
+        <strong>Level:</strong>
+        <span id="levelProfile">1</span>
       </p>
 
-      <button onclick="showScreen('career')">
-        START CAREER
-      </button>
 
-      <button onclick="showScreen('rhs')">
-        RHS TRAVELS
-      </button>
-
-      <button onclick="showScreen('garage')">
-        GARAGE
-      </button>
-
-      <button onclick="showScreen('missions')">
-        MISSION BOARD
-      </button>
-
-      <button onclick="showScreen('profile')">
-        PROFILE
-      </button>
-
-    </section>
-
-  </main>
+      <p>
+        <strong>Wallet:</strong>
+        <span id="walletProfile">৳0</span>
+      </p>
 
 
-  <!-- ================================================= -->
-  <!-- PROFILE -->
-  <!-- ================================================= -->
+      <p>
+        <strong>XP:</strong>
+        <span id="xpProfile">0</span>
+      </p>
 
-  <main id="profile" class="screen">
 
-    <section class="panel">
+      <p>
+        <strong>Reputation:</strong>
+        <span id="repProfile">0</span>
+      </p>
 
-      <h2>Driver Profile</h2>
 
-      <div class="profile-card">
+      <p>
+        <strong>Missions Completed:</strong>
+        <span id="missionsProfile">0</span>
+      </p>
 
-        <p>
-          <strong>Level:</strong>
-          <span id="levelProfile">1</span>
-        </p>
+    </div>
 
-        <p>
-          <strong>Wallet:</strong>
-          <span id="walletProfile">৳0</span>
-        </p>
+  </section>
 
-        <p>
-          <strong>XP:</strong>
-          <span id="xpProfile">0</span>
-        </p>
+</main>
 
-        <p>
-          <strong>Reputation:</strong>
-          <span id="repProfile">0</span>
-        </p>
 
-        <p>
-          <strong>Missions Completed:</strong>
-          <span id="missionsProfile">0</span>
-        </p>
+
+<!-- ================================================= -->
+<!-- RHS TRAVELS -->
+<!-- ================================================= -->
+
+<main
+  id="rhs"
+  class="screen"
+>
+
+  <section class="panel">
+
+    <h2>RHS Travels</h2>
+
+    <p>
+      Your starting employer.
+    </p>
+
+
+    <div class="company-card">
+
+      <h3>RHS Travels</h3>
+
+
+      <p>
+        Complete missions for RHS Travels
+        and build your career.
+      </p>
+
+
+      <p>
+        <strong>RHS Share:</strong>
+        25%
+      </p>
+
+
+      <p>
+        <strong>Starter Bus:</strong>
+        FREE BORROWED
+      </p>
+
+
+      <p>
+        <strong>Ownership:</strong>
+        RHS Travels
+      </p>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+
+<!-- ================================================= -->
+<!-- GARAGE -->
+<!-- ================================================= -->
+
+<main
+  id="garage"
+  class="screen"
+>
+
+  <section class="panel">
+
+    <h2>My Garage</h2>
+
+
+    <!-- STARTER BUS -->
+
+    <div class="bus-card">
+
+      <div class="bus-header">
+
+        <div>
+
+          <h3>
+            RHS Starter Bus
+          </h3>
+
+
+          <span class="bus-status borrowed">
+            BORROWED
+          </span>
+
+        </div>
 
       </div>
 
-    </section>
-
-  </main>
 
 
-  <!-- ================================================= -->
-  <!-- RHS TRAVELS -->
-  <!-- ================================================= -->
-
-  <main id="rhs" class="screen">
-
-    <section class="panel">
-
-      <h2>RHS Travels</h2>
-
-      <p>
-        Your starting employer.
-      </p>
-
-      <div class="company-card">
-
-        <h3>RHS Travels</h3>
-
-        <p>
-          Complete missions for RHS Travels
-          and build your career.
-        </p>
-
-        <p>
-          <strong>RHS Share:</strong> 25%
-        </p>
-
-        <p>
-          <strong>Starter Bus:</strong>
-          FREE BORROWED
-        </p>
+      <div class="bus-info">
 
         <p>
           <strong>Ownership:</strong>
           RHS Travels
         </p>
 
-      </div>
-
-    </section>
-
-  </main>
-
-
-  <!-- ================================================= -->
-  <!-- GARAGE -->
-  <!-- ================================================= -->
-
-  <main id="garage" class="screen">
-
-    <section class="panel">
-
-      <h2>My Garage</h2>
-
-      <!-- STARTER BUS -->
-
-      <div class="bus-card">
-
-        <div class="bus-header">
-
-          <div>
-
-            <h3>RHS Starter Bus</h3>
-
-            <span class="bus-status borrowed">
-              BORROWED
-            </span>
-
-          </div>
-
-        </div>
-
-
-        <div class="bus-info">
-
-          <p>
-            <strong>Ownership:</strong>
-            RHS Travels
-          </p>
-
-          <p>
-            <strong>Status:</strong>
-            Free to Borrow
-          </p>
-
-          <p>
-            <strong>Condition:</strong>
-            <span id="busCondition">100%</span>
-          </p>
-
-          <p>
-            <strong>Fuel:</strong>
-            <span id="busFuel">100%</span>
-          </p>
-
-          <p>
-            <strong>Passenger Capacity:</strong>
-            <span id="busCapacity">40</span>
-          </p>
-
-        </div>
-
-
-        <div class="bus-note">
-
-          <p>
-            This bus is provided by RHS Travels
-            for your starting career.
-          </p>
-
-          <p>
-            You do not own this bus.
-          </p>
-
-        </div>
-
-      </div>
-
-
-      <!-- FUTURE BUS MARKET -->
-
-      <div class="locked-card">
-
-        <h3>🔒 Bus Market</h3>
 
         <p>
-          Buy your own buses after unlocking
-          the Bus Market.
+          <strong>Status:</strong>
+          Free to Borrow
         </p>
+
 
         <p>
-          Different buses will have different:
+          <strong>Condition:</strong>
+          <span id="busCondition">
+            100%
+          </span>
         </p>
 
-        <ul>
 
-          <li>Purchase prices</li>
+        <p>
+          <strong>Fuel:</strong>
+          <span id="busFuel">
+            100%
+          </span>
+        </p>
 
-          <li>Passenger capacity</li>
 
-          <li>Fuel economy</li>
-
-          <li>Condition</li>
-
-          <li>Maintenance costs</li>
-
-        </ul>
-
-        <span class="lock-label">
-          COMING LATER
-        </span>
+        <p>
+          <strong>Passenger Capacity:</strong>
+          <span id="busCapacity">
+            40
+          </span>
+        </p>
 
       </div>
 
 
-      <!-- FUTURE UPGRADES -->
 
-      <div class="locked-card">
+      <!-- BUS ACTIONS -->
 
-        <h3>🔒 Bus Upgrades</h3>
+      <div class="bus-actions">
 
-        <p>
-          Upgrade your buses in the future.
-        </p>
+        <button
+          onclick="repairBus()"
+        >
+          🔧 REPAIR BUS
+        </button>
 
-        <ul>
 
-          <li>Engine</li>
-
-          <li>Comfort</li>
-
-          <li>Fuel efficiency</li>
-
-          <li>Passenger capacity</li>
-
-        </ul>
-
-        <span class="lock-label">
-          COMING LATER
-        </span>
+        <button
+          onclick="refuelBus()"
+        >
+          ⛽ REFUEL BUS
+        </button>
 
       </div>
 
-    </section>
 
-  </main>
-
-
-  <!-- ================================================= -->
-  <!-- MISSION BOARD -->
-  <!-- ================================================= -->
-
-  <main id="missions" class="screen">
-
-    <section class="panel">
-
-      <h2>Mission Board</h2>
-
-      <p>
-        Available missions:
-        <strong id="missionCount">0</strong>
-      </p>
-
-      <div id="missionList"></div>
 
       <div
-        id="missionResult"
+        id="garageMessage"
         class="result hidden"
       ></div>
 
-    </section>
-
-  </main>
 
 
-  <!-- ================================================= -->
-  <!-- CAREER -->
-  <!-- ================================================= -->
-
-  <main id="career" class="screen">
-
-    <section class="panel">
-
-      <h2>Career</h2>
-
-      <div class="career-card">
+      <div class="bus-note">
 
         <p>
-          <strong>Career Level:</strong>
-          <span id="careerLevel">1</span>
+          This bus is provided by RHS Travels
+          for your starting career.
         </p>
 
-        <p>
-          <strong>XP:</strong>
-          <span id="careerXP">0</span>
-        </p>
 
         <p>
-          <strong>Reputation:</strong>
-          <span id="careerRep">0</span>
+          You do not own this bus.
         </p>
 
+
         <p>
-          <strong>Missions Completed:</strong>
-          <span id="careerMissions">0</span>
+          Repair and fuel costs are paid
+          by the driver.
         </p>
 
       </div>
 
-
-      <div class="career-path">
-
-        <h3>Career Path</h3>
-
-        <div class="career-step active">
-
-          <strong>Level 1</strong>
-
-          <span>
-            RHS Driver
-          </span>
-
-        </div>
+    </div>
 
 
-        <div class="career-step">
 
-          <strong>Level 2</strong>
+    <!-- BUS MARKET -->
 
-          <span>
-            Experienced Driver
-          </span>
+    <div class="locked-card">
 
-        </div>
-
-
-        <div class="career-step">
-
-          <strong>Level 3</strong>
-
-          <span>
-            Senior Driver
-          </span>
-
-        </div>
+      <h3>
+        🔒 Bus Market
+      </h3>
 
 
-        <div class="career-step">
-
-          <strong>Level 4</strong>
-
-          <span>
-            Reserved / Tour Driver
-          </span>
-
-        </div>
+      <p>
+        Buy your own buses after unlocking
+        the Bus Market.
+      </p>
 
 
-        <div class="career-step">
-
-          <strong>Future</strong>
-
-          <span>
-            Bus Operator
-          </span>
-
-        </div>
+      <p>
+        Different buses will have different:
+      </p>
 
 
-        <div class="career-step">
+      <ul>
 
-          <strong>Future</strong>
+        <li>
+          Purchase prices
+        </li>
 
-          <span>
-            Company Owner
-          </span>
+        <li>
+          Passenger capacity
+        </li>
 
-        </div>
+        <li>
+          Fuel economy
+        </li>
+
+        <li>
+          Condition
+        </li>
+
+        <li>
+          Maintenance costs
+        </li>
+
+      </ul>
+
+
+      <span class="lock-label">
+        COMING LATER
+      </span>
+
+    </div>
+
+
+
+    <!-- BUS UPGRADES -->
+
+    <div class="locked-card">
+
+      <h3>
+        🔒 Bus Upgrades
+      </h3>
+
+
+      <p>
+        Upgrade your buses in the future.
+      </p>
+
+
+      <ul>
+
+        <li>
+          Engine
+        </li>
+
+        <li>
+          Comfort
+        </li>
+
+        <li>
+          Fuel efficiency
+        </li>
+
+        <li>
+          Passenger capacity
+        </li>
+
+      </ul>
+
+
+      <span class="lock-label">
+        COMING LATER
+      </span>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+
+<!-- ================================================= -->
+<!-- MISSIONS -->
+<!-- ================================================= -->
+
+<main
+  id="missions"
+  class="screen"
+>
+
+  <section class="panel">
+
+    <h2>
+      Mission Board
+    </h2>
+
+
+    <p>
+      Available missions:
+      <strong id="missionCount">
+        0
+      </strong>
+    </p>
+
+
+    <div id="missionList"></div>
+
+
+    <div
+      id="missionResult"
+      class="result hidden"
+    ></div>
+
+  </section>
+
+</main>
+
+
+
+<!-- ================================================= -->
+<!-- CAREER -->
+<!-- ================================================= -->
+
+<main
+  id="career"
+  class="screen"
+>
+
+  <section class="panel">
+
+    <h2>
+      Career
+    </h2>
+
+
+    <div class="career-card">
+
+      <p>
+        <strong>Career Level:</strong>
+        <span id="careerLevel">
+          1
+        </span>
+      </p>
+
+
+      <p>
+        <strong>XP:</strong>
+        <span id="careerXP">
+          0
+        </span>
+      </p>
+
+
+      <p>
+        <strong>Reputation:</strong>
+        <span id="careerRep">
+          0
+        </span>
+      </p>
+
+
+      <p>
+        <strong>Missions Completed:</strong>
+        <span id="careerMissions">
+          0
+        </span>
+      </p>
+
+    </div>
+
+
+    <div class="career-path">
+
+      <h3>
+        Career Path
+      </h3>
+
+
+      <div class="career-step active">
+
+        <strong>
+          Level 1
+        </strong>
+
+        <span>
+          RHS Driver
+        </span>
 
       </div>
 
-    </section>
 
-  </main>
+      <div class="career-step">
 
+        <strong>
+          Level 2
+        </strong>
 
-  <!-- ================================================= -->
-  <!-- BOTTOM NAVIGATION -->
-  <!-- ================================================= -->
+        <span>
+          Experienced Driver
+        </span>
 
-  <nav class="bottom-nav">
-
-    <button onclick="showScreen('home')">
-      🏠
-      <span>Home</span>
-    </button>
-
-    <button onclick="showScreen('profile')">
-      👤
-      <span>Profile</span>
-    </button>
-
-    <button onclick="showScreen('garage')">
-      🚌
-      <span>Garage</span>
-    </button>
-
-    <button onclick="showScreen('missions')">
-      📋
-      <span>Missions</span>
-    </button>
-
-  </nav>
+      </div>
 
 
-  <!-- ================================================= -->
-  <!-- JAVASCRIPT -->
-  <!-- ================================================= -->
+      <div class="career-step">
 
-  <script src="app.js"></script>
+        <strong>
+          Level 3
+        </strong>
+
+        <span>
+          Senior Driver
+        </span>
+
+      </div>
+
+
+      <div class="career-step">
+
+        <strong>
+          Level 4
+        </strong>
+
+        <span>
+          Reserved / Tour Driver
+        </span>
+
+      </div>
+
+
+      <div class="career-step">
+
+        <strong>
+          Future
+        </strong>
+
+        <span>
+          Bus Operator
+        </span>
+
+      </div>
+
+
+      <div class="career-step">
+
+        <strong>
+          Future
+        </strong>
+
+        <span>
+          Company Owner
+        </span>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+
+<!-- ================================================= -->
+<!-- BOTTOM NAVIGATION -->
+<!-- ================================================= -->
+
+<nav class="bottom-nav">
+
+  <button
+    onclick="showScreen('home')"
+  >
+    🏠
+    <span>Home</span>
+  </button>
+
+
+  <button
+    onclick="showScreen('profile')"
+  >
+    👤
+    <span>Profile</span>
+  </button>
+
+
+  <button
+    onclick="showScreen('garage')"
+  >
+    🚌
+    <span>Garage</span>
+  </button>
+
+
+  <button
+    onclick="showScreen('missions')"
+  >
+    📋
+    <span>Missions</span>
+  </button>
+
+</nav>
+
+
+
+<script src="app.js"></script>
 
 </body>
+
 </html>
