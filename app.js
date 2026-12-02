@@ -44,49 +44,97 @@ navigationButtons.forEach(button => {
 });
 
 function updateProfile() {
-  document.getElementById("walletProfile").textContent = money(state.wallet);
-  document.getElementById("xpProfile").textContent = state.xp;
-  document.getElementById("repProfile").textContent = state.reputation;
+  document.getElementById("walletProfile").textContent =
+    money(state.wallet);
+
+  document.getElementById("xpProfile").textContent =
+    state.xp;
+
+  document.getElementById("repProfile").textContent =
+    state.reputation;
 }
 
-document.getElementById("completeMission").addEventListener("click", () => {
-  const rhsShare =
-    mission.grossReward * (mission.rhsSharePercent / 100);
+document
+  .getElementById("completeMission")
+  .addEventListener("click", () => {
 
-  const netEarnings =
-    mission.grossReward -
-    rhsShare -
-    mission.fuel -
-    mission.toll -
-    mission.repair;
+    const rhsShare =
+      mission.grossReward *
+      (mission.rhsSharePercent / 100);
 
-  state.wallet += netEarnings;
-  state.xp += mission.xp;
-  state.reputation += mission.reputation;
-  state.missionsCompleted += 1;
+    const netEarnings =
+      mission.grossReward -
+      rhsShare -
+      mission.fuel -
+      mission.toll -
+      mission.repair;
 
-  saveState();
-  updateProfile();
+    state.wallet += netEarnings;
+    state.xp += mission.xp;
+    state.reputation += mission.reputation;
+    state.missionsCompleted += 1;
 
-  const result = document.getElementById("missionResult");
+    saveState();
+    updateProfile();
 
-  result.innerHTML = `
-    <h3>MISSION COMPLETED ✓</h3>
-    <p>Gross Reward: <strong>${money(mission.grossReward)}</strong></p>
-    <p>Fuel: <strong>-${money(mission.fuel)}</strong></p>
-    <p>Toll: <strong>-${money(mission.toll)}</strong></p>
-    <p>Repair: <strong>-${money(mission.repair)}</strong></p>
-    <p>RHS Travels Share (25%): <strong>-${money(rhsShare)}</strong></p>
-    <hr>
-    <p>Your Net Earnings: <strong>${money(netEarnings)}</strong></p>
-    <p>Wallet Balance: <strong>${money(state.wallet)}</strong></p>
-    <p>XP: <strong>+${mission.xp}</strong> &nbsp; Reputation: <strong>+${mission.reputation}</strong></p>
-  `;
+    const result =
+      document.getElementById("missionResult");
 
-  result.classList.remove("hidden");
+    result.innerHTML = `
+      <h3>MISSION COMPLETED ✓</h3>
 
-  document.getElementById("completeMission").disabled = true;
-  document.getElementById("completeMission").textContent = "MISSION COMPLETED";
-});
+      <p>
+        Gross Reward:
+        <strong>${money(mission.grossReward)}</strong>
+      </p>
+
+      <p>
+        Fuel:
+        <strong>-${money(mission.fuel)}</strong>
+      </p>
+
+      <p>
+        Toll:
+        <strong>-${money(mission.toll)}</strong>
+      </p>
+
+      <p>
+        Repair:
+        <strong>-${money(mission.repair)}</strong>
+      </p>
+
+      <p>
+        RHS Travels Share (25%):
+        <strong>-${money(rhsShare)}</strong>
+      </p>
+
+      <hr>
+
+      <p>
+        Your Net Earnings:
+        <strong>${money(netEarnings)}</strong>
+      </p>
+
+      <p>
+        Wallet Balance:
+        <strong>${money(state.wallet)}</strong>
+      </p>
+
+      <p>
+        XP:
+        <strong>+${mission.xp}</strong>
+        &nbsp;
+        Reputation:
+        <strong>+${mission.reputation}</strong>
+      </p>
+    `;
+
+    result.classList.remove("hidden");
+
+    document.getElementById("completeMission").disabled = true;
+
+    document.getElementById("completeMission").textContent =
+      "MISSION COMPLETED";
+  });
 
 updateProfile();
