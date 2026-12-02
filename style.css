@@ -10,8 +10,7 @@
   --muted: #a9bdb9;
   --accent: #dcebe7;
   --dark: #0b3b35;
-  --danger: #5a2929;
-  --gold: #c9a227;
+  --gold: #d5ad35;
 }
 
 html,
@@ -206,6 +205,10 @@ header .back {
   margin: 4px 0;
 }
 
+.mission-card {
+  position: relative;
+}
+
 .mission-top {
   display: flex;
   justify-content: space-between;
@@ -213,6 +216,7 @@ header .back {
 }
 
 .tag {
+  display: inline-block;
   background: var(--accent);
   color: var(--dark);
   padding: 6px 10px;
@@ -221,9 +225,32 @@ header .back {
   font-weight: 800;
 }
 
+.tag.direct {
+  background: #dcebe7;
+}
+
+.tag.reserved {
+  background: #d5ad35;
+  color: #071b18;
+}
+
 .difficulty {
   color: var(--gold);
   font-size: 14px;
+}
+
+.route {
+  font-size: 21px;
+  margin: 12px 0 6px;
+}
+
+.route-arrow {
+  color: var(--muted);
+}
+
+.route-info {
+  color: var(--muted);
+  font-size: 13px;
 }
 
 .mission-data {
@@ -249,12 +276,17 @@ header .back {
 }
 
 .mission-card.locked {
-  opacity: 0.65;
+  opacity: 0.55;
 }
 
-.mission-card.locked .tag {
-  background: var(--panel2);
+.mission-card.locked button {
+  cursor: not-allowed;
+}
+
+.lock-label {
   color: var(--muted);
+  font-size: 12px;
+  margin-top: 10px;
 }
 
 .result {
@@ -273,6 +305,10 @@ header .back {
 
 .result strong {
   color: var(--accent);
+}
+
+.success {
+  color: #bde8d9;
 }
 
 .hidden {
@@ -311,4 +347,4 @@ header .back {
   .app {
     padding: 28px;
   }
-                  }
+}
